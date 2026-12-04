@@ -2,7 +2,7 @@ module CTL_UNIT( //ゲーム全体の制御部モジュール
     input   CLK, RST,
     input[3:0] BIN,   //left1_btn, down1_btn, right1_btn, dec1_btn, left2_btn, down2_btn, right2_btn, dec2_btns,
     input   [1:0]KEY,
-    input   [1:0] SW,
+    input   [2:0] SW,
     input [1:0] winner_flag,
     //input   gameover_flag, gameclear_flag,
     //input   gameover2_flag, gameclear2_flag,
@@ -23,12 +23,12 @@ module CTL_UNIT( //ゲーム全体の制御部モジュール
     p2_down:4'b1011
     p2_right:4'b1100
 
-    KEY0:1'b0
-    KEY1:1'b1
+    KEY0:2'b01
+    KEY1:1'b10
 
-    SW0:2'b01
-    SW1:2'b10
-    SW2:2'b11
+    SW0:2'b001
+    SW1:2'b010
+    SW2:2'b100
     */
 );
 
@@ -44,7 +44,7 @@ module CTL_UNIT( //ゲーム全体の制御部モジュール
         end else begin
             case (display_mode)
                 3'b000: begin
-                    if (SW != 2'b00 && ((BIN == 4'b0001) || (BIN == 4'b1001)))
+                    if (SW != 3'b000 && ((BIN == 4'b0001) || (BIN == 4'b1001)))
                         display_mode <= 3'b001;
                 end
                 3'b001: begin
@@ -54,9 +54,9 @@ module CTL_UNIT( //ゲーム全体の制御部モジュール
                         display_mode <= 3'b011;
                 end
                 3'b010, 3'b011: begin
-                    if(KEY[1] == 1'b0)//if(KEY[1])
+                    if(KEY == 2'b10)//if(KEY[1])
                         display_mode <= 3'b001;
-                    else if(KEY[0] == 1'b0)//else if(KEY[0])
+                    else if(KEY == 2'b01)//else if(KEY[0])
                         display_mode <= 3'b010;
                 end
                 default: display_mode <= 3'b000;
