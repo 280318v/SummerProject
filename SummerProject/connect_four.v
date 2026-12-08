@@ -50,9 +50,9 @@ wire tick_10ms;
 
 CNT10MS cnt10ms( .CLK(CLK), .RST(SW9), .startstop(startstop), .tick_10ms(tick_10ms));
 
-CNT99 cnt99( .CLK(CLK), .RST(SW9), CLR, EN, QH, QL, CD, turn_flag);
+CNT99 cnt99( .CLK(CLK), .RST(SW9), CLR, EN, QH, QL, CD, turn_flag, KEY);
 
-CNT60 cnt60( .CLK(CLK), .RST(SW9), CLR, EN, QH, QL, turn_flag, Time, zero, timeup);
+CNT60 cnt60( .CLK(CLK), .RST(SW9), CLR, EN, QH, QL, SW, turn_flag, Time, KEY);
 
 //車制御の接続
 wire [1:0] coin1_move_x, coin1_move_y;
