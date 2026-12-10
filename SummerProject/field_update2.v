@@ -7,7 +7,6 @@ module field_update(
     input             tick_10ms,    // 10msごとに1クロックだけ1になる信号 (落下速度用)
     input      [1:0]  winner,       // winner_ctl から: 00=なし / 01=P1の勝ち / 10=P2の勝ち
     input             winner_done,  // winner_ctl から: 1=結果が出た (盤面が変わったら、新しい結果が出るまで 0 にしておく)
-    input reg         draw_flag,     // 1: 引き分け (盤面が全部埋まった)
     input turn_flag,    //制限時間切れを知らせるフラグ
 
     output reg [155:0] field1,       // プレイヤー1のコイン
@@ -17,7 +16,8 @@ module field_update(
     output reg [2:0]  cur_col,      // 上の段で待っているコインの列 (0〜6)
     output reg [8:0]  fall_y,       // 落下量[px]。0 = 上の段、増えるほど下へ
     output            mv_show,      // 1: 横移動中/落下中のコインを描く
-    output            game_end,     // 1: 勝負がついた    
+    output            game_end,     // 1: 勝負がついた
+    output reg         draw_flag,     // 1: 引き分け (盤面が全部埋まった)    
     output judge_req 
 );
  
