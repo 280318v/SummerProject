@@ -1,10 +1,10 @@
 module WINNER_TURN_CTL (
     input             CLK,   
-    input             RST,     
-    input             EN1HZ,   
+    input             RST,        
     input      [7:0]  i,        
     input      [155:0] field1,
     input      [155:0] field2,
+    input judge_req,
     output reg [1:0]  winner,    // 01: P1, 10: P2
     output reg winner_done
 );
@@ -254,7 +254,7 @@ module WINNER_TURN_CTL (
     always @(posedge CLK) begin
         if (RST)
             winner_done <= 1'b0;
-        else if (winner != 2'b00)
-            winner_done <= 1'b1;
+        else
+            winner_done <= judge_req && valid_i;
     end
 endmodule
