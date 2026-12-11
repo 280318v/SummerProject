@@ -1,11 +1,13 @@
-module COUNT60(CLK, RST, CLR, EN, QH, QL, SW, turn_flag, Time, KEY);
+module CNT60(CLK, RST, CLR, EN, QH, QL, SW, turn_flag, Time, KEY, last_tick, reload);
     input CLK, RST;
     input CLR, EN, KEY;
     input Time;
     input[2:0] SW;
+    input last_tick;
+    input reload;
     output reg[3:0] QH;
     output reg[3:0] QL;
-    output wire turn_flag;
+    output reg turn_flag;
     reg[3:0] digit1;
     reg[3:0] digit10;
     reg[2:0] SW_reg; //レジスタ型のSWを用意
@@ -39,7 +41,8 @@ module COUNT60(CLK, RST, CLR, EN, QH, QL, SW, turn_flag, Time, KEY);
     always@(posedge CLK) begin
         if(RST | CLR)
 		        QL <= 4'b0;
-        else if( (|SW) == 1'b1 || turn_flag) //スイッチが押されると、カウントが設定される
+        //else if( (|SW) == 1'b1 || turn_flag) //スイッチが押されると、カウントが設定される
+        else if(reload)
             QL <= digit1; 
         else if( EN && (QH != 4'd0 || QL != 4'd0) )  begin //QHとQLが両方０になるまで以下に遷移する
             if(QL == 4'd0)
@@ -68,7 +71,8 @@ module COUNT60(CLK, RST, CLR, EN, QH, QL, SW, turn_flag, Time, KEY);
     always@(posedge CLK) begin
         if (RST | CLR)
             QH <= 4'b0;
-        else if((|SW) == 1'b1| turn_flag)
+        //else if((|SW) == 1'b1| turn_flag)
+        else if(reload)
             QH <= digit10;
         //else if( EN && (QH != 4'd0 || QL != 4'd0) )  begin
         else if(EN && QL == 4'd0 && (QH != 4'd0 || QL != 4'd0)) begin
@@ -79,14 +83,24 @@ module COUNT60(CLK, RST, CLR, EN, QH, QL, SW, turn_flag, Time, KEY);
         end
     end
 
+    always @(posedge CLK) begin
+        if (RST || CLR || reload)
+            turn_flag <= 1'b0;
+        else if ((QH == 4'd0) &&
+                (QL == 4'd0) &&
+                last_tick)
+            turn_flag <= 1'b1;
+        else
+            turn_flag <= 1'b0;
+    end
     //FOR TEST
     //assign turn_flag = ~KEY;
-    always @* begin
-        if(KEY) begin
-            turn_flag <= 1;
-        end
-        else begin
-            turn_flag <= 0;
-        end
-    end
+    // always @* begin
+    //     if(KEY) begin
+    //         turn_flag <= 1;
+    //     end
+    //     else begin
+    //         turn_flag <= 0;
+    //     end
+    // end
 endmodule

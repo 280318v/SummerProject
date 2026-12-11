@@ -50,6 +50,27 @@ wire tick_10ms;
 
 CNT10MS cnt10ms( .CLK(CLK), .RST(SW9), .startstop(startstop), .tick_10ms(tick_10ms));
 
+wire [3:0] QH60, QL60;
+wire [3:0] QH99, QL99;
+
+wire CD;
+wire last_tick;
+wire timer_zero;
+wire turn_flag;
+wire reload;
+assign timer_zero = (QH60 == 4'd0)
+                 && (QL60 == 4'd0)
+                 && (QH99 == 4'd0)
+                 && (QL99 == 4'd0);
+reg prev_turn;
+always @(posedge CLK) begin
+    if (RST)
+        prev_turn <= 1'b0;
+    else
+        prev_turn <= turn;
+end
+
+assign reload = (|SW) || (turn != prev_turn);
 CNT99 cnt99( .CLK(CLK), .RST(SW9), CLR, EN, QH, QL, CD, turn_flag, KEY);
 
 CNT60 cnt60( .CLK(CLK), .RST(SW9), CLR, EN, QH, QL, SW, turn_flag, Time, KEY);
