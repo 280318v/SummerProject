@@ -52,17 +52,18 @@ CNT10MS cnt10ms( .CLK(CLK), .RST(SW9), .startstop(startstop), .tick_10ms(tick_10
 
 wire [3:0] QH60, QL60;
 wire [3:0] QH99, QL99;
-
 wire CD;
 wire last_tick;
 wire timer_zero;
 wire turn_flag;
 wire reload;
+//00.00の検出
 assign timer_zero = (QH60 == 4'd0)
                  && (QL60 == 4'd0)
                  && (QH99 == 4'd0)
                  && (QL99 == 4'd0);
 reg prev_turn;
+//ターン交代の検出
 always @(posedge CLK) begin
     if (RST)
         prev_turn <= 1'b0;

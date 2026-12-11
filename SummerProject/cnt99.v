@@ -3,7 +3,7 @@ module CNT99(CLK, RST, CLR, EN, QH, QL, CD, KEY, timer_zero, reload, last_tick);
     input CLR, EN, KEY;
     // input turn_flag;
     input timer_zero;  // 整数部分と小数部分がすべて0
-    input reload;      // 制限時間の再設定
+    input reload;      // 制限時間の再設定　//reloadはトップから入力
     output last_tick;  // 小数部分が01から00になる通知
     output reg[3:0] QH;
     output reg[3:0] QL;
