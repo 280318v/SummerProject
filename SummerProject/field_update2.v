@@ -18,7 +18,8 @@ module field_update(
     output            mv_show,      // 1: 横移動中/落下中のコインを描く
     output            game_end,     // 1: 勝負がついた
     output reg         draw_flag,     // 1: 引き分け (盤面が全部埋まった)    
-    output judge_req 
+    output judge_req ,
+    output startstop
 );
  
 localparam S_MOVE  = 2'd0,
@@ -44,7 +45,8 @@ reg [2:0] land_row;                 // 着地する行
  
 assign mv_show  = (state == S_MOVE) || (state == S_FALL); 
 assign game_end = (state == S_END);
-assign judge_req = (state == S_JUDGE);  //追加分winner_turn_ctlで使う
+assign judge_req = (state == S_JUDGE);  //追加分：winner_turn_ctlで使う
+assign startstop = game_run && (state == S_MOVE); //追加分：1Hz生成で使う
  
 // どちらかのコインがあるマス
 wire [155:0] occupied = field1 | field2;
@@ -52,13 +54,13 @@ wire [155:0] occupied = field1 | field2;
 // その列の一番下の空きマスを探す (7 = 列が満杯)
 function [2:0] lowest_row;
     input [155:0] occ;
-    input [2:0]  col;
-    integer r;
+    input [2:0]  col; //盤面、左から0列目
+    integer r;     //盤面、上から0行目
     begin
         lowest_row = 3'd7;
         for (r = 0; r < 6; r = r + 1)
             //if (!occ[r*7 + col]) lowest_row = r;    // 下の行ほど後で上書きされる
-            if (!occ[107 - r*13 + col]) lowest_row = r;
+            if (!occ[107 - r*13 + col]) lowest_row = r; //マスにコインが存在しないか
     end
 endfunction
  

@@ -8,7 +8,7 @@ module COUNT60(CLK, RST, CLR, EN, QH, QL, SW, turn_flag, Time, KEY);
     output wire turn_flag;
     reg[3:0] digit1;
     reg[3:0] digit10;
-    reg[2:0] SW_reg //レジスタ型のSWを用意
+    reg[2:0] SW_reg; //レジスタ型のSWを用意
 
     /*SET A TIME LIMIT*/
     always @* begin 
@@ -67,7 +67,7 @@ module COUNT60(CLK, RST, CLR, EN, QH, QL, SW, turn_flag, Time, KEY);
     /*10の桁*/
     always@(posedge CLK) begin
         if (RST | CLR)
-            QL <= 4'b0;
+            QH <= 4'b0;
         else if((|SW) == 1'b1| turn_flag)
             QH <= digit10;
         //else if( EN && (QH != 4'd0 || QL != 4'd0) )  begin
@@ -81,12 +81,12 @@ module COUNT60(CLK, RST, CLR, EN, QH, QL, SW, turn_flag, Time, KEY);
 
     //FOR TEST
     //assign turn_flag = ~KEY;
-    // always @* begin
-    //     if(KEY) begin
-    //         turn_flag <= 1;
-    //     end
-    //     else begin
-    //         turn_flag <= 0;
-    //     end
-    // end
+    always @* begin
+        if(KEY) begin
+            turn_flag <= 1;
+        end
+        else begin
+            turn_flag <= 0;
+        end
+    end
 endmodule

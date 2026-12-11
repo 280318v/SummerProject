@@ -43,8 +43,8 @@ wire EN1HZ;
 
 //CNT20MS cnt20ms( .CLK(CLK), .RST(SW9), .startstop(startstop), .tick_20ms(tick_20ms));
 
-//0.05秒生成器の接続
-CNT1SEC cnt1sec( .CLK(CLK), .RST(SW9), .startstop(startstop),  .EN1HZ(EN1HZ));
+//0.01秒生成器の接続
+GEN10HZ GEN10HZ( .CLK(CLK), .RST(SW9), .startstop(startstop),  .EN1HZ(EN1HZ));
 
 wire tick_10ms;
 
