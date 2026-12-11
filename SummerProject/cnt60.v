@@ -4,7 +4,7 @@ module CNT60(CLK, RST, CLR, EN, QH, QL, SW, turn_flag, Time, KEY, last_tick, rel
     input Time;
     input[2:0] SW;
     input last_tick;
-    input reload;
+    input reload;   //reloadはトップから
     output reg[3:0] QH;
     output reg[3:0] QL;
     output reg turn_flag;
@@ -86,9 +86,7 @@ module CNT60(CLK, RST, CLR, EN, QH, QL, SW, turn_flag, Time, KEY, last_tick, rel
     always @(posedge CLK) begin
         if (RST || CLR || reload)
             turn_flag <= 1'b0;
-        else if ((QH == 4'd0) &&
-                (QL == 4'd0) &&
-                last_tick)
+        else if ((QH == 4'd0) && (QL == 4'd0) && last_tick)
             turn_flag <= 1'b1;
         else
             turn_flag <= 1'b0;
