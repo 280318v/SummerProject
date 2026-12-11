@@ -63,6 +63,19 @@ function [2:0] lowest_row;
             if (!occ[107 - r*13 + col]) lowest_row = r; //マスにコインが存在しないか
     end
 endfunction
+
+//空いている列を探す(7=前列満杯)
+function [2:0] find_col;
+    input [155:0] occ;
+    integer c;
+    begin
+        find_col = 3'd7;
+        for(c = 6; c >= 0; c = c-1) begin
+            if(lowest_row(occ, c[2:0]) != 3'd7)
+                find_col = c[2:0];
+        end
+    end
+endfunction
  
 wire [2:0] drop_row = lowest_row(occupied, cur_col);
 wire       col_full = (drop_row == 3'd7);
@@ -75,6 +88,11 @@ wire [155:0] land_mask = 156'd1 << land_idx;
  
 // 次の10msでの落下量 (桁あふれ防止で10bit)
 wire [9:0] fall_next = {1'b0, fall_y} + FALL_SPEED;
+
+// 時間切れ時に使用する列
+wire [2:0] auto_col = find_col(occupied);
+// 強制落下時の着地行
+wire [2:0] auto_row =     (auto_col != 3'd7) ? lowest_row(occupied, auto_col) : 3'd7;
  
 always @(posedge CLK) begin
     if (RST || !game_run) begin
@@ -94,7 +112,35 @@ always @(posedge CLK) begin
  
         // ---------- 横移動して待つ ----------
         S_MOVE: begin
-            if (drop || turn_flag) begin                //追加
+            // 時間切れによる強制落下
+        if (turn_flag) begin
+
+            // 現在の列に空きがある場合
+            if (!col_full) begin
+                land_row <= drop_row;
+                target_y <= ({6'd0, drop_row} + 9'd1) * CELL;
+                fall_y   <= 9'd0;
+                state    <= S_FALL;
+            end
+
+            // 現在の列が満杯の場合
+            else if (auto_col != 3'd7) begin
+                cur_col  <= auto_col;
+                land_row <= auto_row;
+                target_y <= ({6'd0, auto_row} + 9'd1) * CELL;
+                fall_y   <= 9'd0;
+                state    <= S_FALL;
+            end
+
+            // すべての列が満杯の場合
+            else begin
+                draw_flag <= 1'b1;
+                state     <= S_END;
+            end
+        end
+
+        // 通常の落下操作
+        else if (drop) begin                //追加
                 if (!col_full) begin                    // 満杯の列には落とせない
                     land_row <= drop_row;
                     target_y <= ({6'd0, drop_row} + 9'd1) * CELL;
