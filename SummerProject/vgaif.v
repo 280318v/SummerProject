@@ -100,6 +100,9 @@ wire [5:0] mly = iVCNT - mv_y0;
 
 wire mv_coin = mv_show && mv_in_x && mv_in_y && in_circle(mlx, mly);
 
+
+/*--------まさしくんstart------------*/
+
 /* ----------------タイトル画面画面 ----------------
  * 基準：VGA有効画面 640×480、左上 (0,0)
  * 黒枠、赤い文字、黒背景で描画する。（黒枠は背景と同色のため見えない）
@@ -302,6 +305,9 @@ always @(posedge PCK) begin
     if (RST) begin
         vga_rgb <= COL_BLACK;
     end
+
+
+
     // ★ここにタイトル/勝利画面を追加 (例: else if (current_mode == TITLE) begin ... end)
     else if(!video_active) begin
         vga_rgb <= COL_BLACK;  //表示領域外は黒
@@ -315,6 +321,9 @@ always @(posedge PCK) begin
         else
             vga_rgb <= COL_BLACK;
     end
+/* -----------まさしくんend------------- */
+
+
     else begin
         // 優先度が高いものから上に置く
         if (grid_line)                  vga_rgb <= COL_LINE;
