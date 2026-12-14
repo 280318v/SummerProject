@@ -1,7 +1,6 @@
-module CNT60(CLK, RST, CLR, EN, QH, QL, SW, turn_flag, Time, KEY, last_tick, reload);
+module CNT60(CLK, RST, EN, QH, QL, SW, turn_flag, last_tick, reload);
     input CLK, RST;
-    input CLR, EN, KEY;
-    input Time;
+    input EN;
     input[2:0] SW;
     input last_tick;
     input reload;   //reloadはトップから

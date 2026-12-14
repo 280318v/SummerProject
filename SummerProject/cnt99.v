@@ -1,6 +1,6 @@
-module CNT99(CLK, RST, CLR, EN, QH, QL, CD, KEY, timer_zero, reload, last_tick);
+module CNT99(CLK, RST, EN, QH, QL, CD, timer_zero, reload, last_tick);
     input CLK, RST;
-    input CLR, EN, KEY;
+    input EN;
     // input turn_flag;
     input timer_zero;  // 整数部分と小数部分がすべて0
     input reload;      // 制限時間の再設定　//reloadはトップから入力
