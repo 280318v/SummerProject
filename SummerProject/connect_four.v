@@ -43,8 +43,11 @@ wire EN1HZ;
 
 //CNT20MS cnt20ms( .CLK(CLK), .RST(SW9), .startstop(startstop), .tick_20ms(tick_20ms));
 
+/*begin 甫木元*/
 //0.01秒生成器の接続
-GEN10HZ GEN10HZ( .CLK(CLK), .RST(SW9), .startstop(startstop),  .EN1HZ(EN1HZ));
+GEN10HZ GEN10HZ( .CLK(CLK), .RST(SW9), .startstop(startstop),  
+    //output
+    .EN1HZ(EN1HZ));
 
 wire tick_10ms;
 
@@ -72,9 +75,14 @@ always @(posedge CLK) begin
 end
 
 assign reload = (|SW) || (turn != prev_turn);
-CNT99 cnt99( .CLK(CLK), .RST(SW9), CLR, EN, QH, QL, CD, turn_flag, KEY);
+CNT99 cnt99( .CLK(CLK), .RST(SW9), .EN(EN1HZ), .timer_zero(), reload,
+    //output
+    last_tick, QH, QL, CD);
 
-CNT60 cnt60( .CLK(CLK), .RST(SW9), CLR, EN, QH, QL, SW, turn_flag, Time, KEY);
+CNT60 cnt60( .CLK(CLK), .RST(SW9), EN, SW, reload, last_tick, 
+    //output
+    QH, QL, turn_flag);
+/*end 甫木元*/
 
 //車制御の接続
 wire [1:0] coin1_move_x, coin1_move_y;
@@ -116,6 +124,33 @@ wire [9:0] coin_stage_1, coin_stage_2, coin_stage_3, coin_stage_4,coin_stage_5, 
 
 wire [156:0] field1;
 wire [156:0] field2;
+
+//begin甫木元
+/*
+FIELD_UPDATE field_update(.CLK(CLK), .RST(SW9),
+    .game_run(),
+    .winner(),
+    .winner_done(), 
+    .dir_x(),
+    .drop(),
+    .tick_10ms(),
+    .turn_flag(),
+
+    //output
+    .field1(),
+    .field2(),
+    .i(),
+    .turn(),
+    .cur_col(),
+    .fall_y(),
+    .mv_show(),
+    .game_end(),
+    .draw_flag(),
+    .judge_req(),
+    .startstop()
+);
+*/
+//end甫木元
 
 FIELD_UPDATE field_update( .CLK(CLK), .RST(SW9),
     .coin1_move_x(coin1_move_x), .coin1_move_y(coin1_move_y),
@@ -170,27 +205,29 @@ FIELD_UPDATE field_update( .CLK(CLK), .RST(SW9),
     .turn(coinnumber),
 );
 
-GAME_CTL game_ctl( .CLK(CLK), .RST(SW9),);
+//begin甫木元
+GAME_CTL game_ctl( .CLK(CLK), .RST(SW9), .display_mode(), .judge(), 
+    .turn(), .BIN(), .coin_state(), .turn_flag());
 
 WINNER_TURN_CTL winner_turn_ctl( .CLK(CLK), .RST(SW9),
-    .EN1HZ(EN1HZ),
     .i(i),
     .field1(field1),
     .field2(field2),
     .judge_req(judge_req),
 //output
     .winner(winner),
-    winner_done(winner_done)
+    .winner_done(winner_done)
 );
 
 // 7セグの接続
-SEG7DEC d0(.DIN(QL2), .nHEX(HEX0));
-SEG7DEC d1(.DIN(QM2), .nHEX(HEX1));
-SEG7DEC d2(.DIN(QH2), .nHEX(HEX2));
+// 小数部分（CNT99）
+SEG7DEC d0(.DIN(QL99), .nHEX(HEX0));
+SEG7DEC d1(.DIN(QH99), .nHEX(HEX1));
 
-SEG7DEC d3(.DIN(QL), .nHEX(HEX3));
-SEG7DEC d4(.DIN(QM), .nHEX(HEX4));
-SEG7DEC d5(.DIN(QH), .nHEX(HEX5));
+// 整数部分（CNT60）
+SEG7DEC d2(.DIN(QL60), .nHEX(HEX2));
+SEG7DEC d3(.DIN(QH60), .nHEX(HEX3));
+//end甫木元
 
 // syncgenの接続
 wire PCK;
