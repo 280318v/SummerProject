@@ -1,4 +1,4 @@
-module CNT10MS( // 落下速度・ボタン読み取り用の10msごとのパルス生成モジュール
+module CNT10MS(
     input CLK, RST,
     output reg tick_10ms
 );

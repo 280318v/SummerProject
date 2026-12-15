@@ -6,7 +6,7 @@ module dir_dec( //方向の決定モジュール
     input            p1_left, p1_right, p1_drop,
     input            p2_left, p2_right, p2_drop,
 
-    output reg [1:0] out_x, // x = {+1, -1}
+    output reg [1:0] out_x, // 01=右(+1) / 11=左(-1) / 00=なし
     output reg       out_drop
 );
 
@@ -16,7 +16,7 @@ wire right_btn = turn ? p2_right : p1_right;
 wire drop_btn  = turn ? p2_drop  : p1_drop;
 
 //出力方向を定義  ({left, right} の組み合わせ)
-localparam STOP  = 2'b00;
+localparam STOP  = 2'b00; //左右同時押しは何もしない
 localparam LEFT  = 2'b10;
 localparam RIGHT = 2'b01;
 
