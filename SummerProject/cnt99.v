@@ -12,7 +12,7 @@ module CNT99(CLK, RST, EN, QH, QL, CD, timer_zero, reload, last_tick);
 
     /*1 DIGIT*/
     always@(posedge CLK) begin
-        if(RST | CLR | reload)
+        if(RST | reload)
             QL <= 4'd0; 
         else if( EN && !timer_zero)  begin
             if(QL == 4'd0)
@@ -24,7 +24,7 @@ module CNT99(CLK, RST, EN, QH, QL, CD, timer_zero, reload, last_tick);
 
     /*10 DIGIT*/
     always@(posedge CLK) begin
-        if(RST | CLR | reload)
+        if(RST | reload)
             QH <= 4'd0;
         else if( EN && !timer_zero && QL == 4'd0 )  begin
             if(QH ==4'd0)
@@ -38,13 +38,13 @@ module CNT99(CLK, RST, EN, QH, QL, CD, timer_zero, reload, last_tick);
     // assign CD = (QH == 4'd0 && QL == 4'd0 && EN == 1'b1);
 
     // 整数部分を1減らす信号
-    assign CD = !RST && !CLR && !reload
+    assign CD = !RST && !reload
             && !timer_zero && EN
             && (QH == 4'd0)
             && (QL == 4'd0);
 
     // 小数部分が01から00になる通知
-    assign last_tick = !RST && !CLR && !reload
+    assign last_tick = !RST && !reload
                     && !timer_zero && EN
                     && (QH == 4'd0)
                     && (QL == 4'd1);
