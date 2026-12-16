@@ -23,6 +23,6 @@ always @(posedge CLK) begin
     end
 end
 
-assign EN1HZ = (cnt == 23'd4_999_999);
+assign EN1HZ = (cnt == 23'd499_999);
 
 endmodule
