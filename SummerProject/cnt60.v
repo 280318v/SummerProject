@@ -38,7 +38,7 @@ module CNT60(CLK, RST, EN, QH, QL, SW, turn_flag, last_tick, reload);
 
     /*1の桁*/
     always@(posedge CLK) begin
-        if(RST | CLR)
+        if(RST)
 		        QL <= 4'b0;
         //else if( (|SW) == 1'b1 || turn_flag) //スイッチが押されると、カウントが設定される
         else if(reload)
@@ -68,7 +68,7 @@ module CNT60(CLK, RST, EN, QH, QL, SW, turn_flag, last_tick, reload);
 
     /*10の桁*/
     always@(posedge CLK) begin
-        if (RST | CLR)
+        if (RST)
             QH <= 4'b0;
         //else if((|SW) == 1'b1| turn_flag)
         else if(reload)
@@ -83,7 +83,7 @@ module CNT60(CLK, RST, EN, QH, QL, SW, turn_flag, last_tick, reload);
     end
 
     always @(posedge CLK) begin
-        if (RST || CLR || reload)
+        if (RST|| reload)
             turn_flag <= 1'b0;
         else if ((QH == 4'd0) && (QL == 4'd0) && last_tick)
             turn_flag <= 1'b1;
