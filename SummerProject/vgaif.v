@@ -12,6 +12,7 @@ module VGAIF(
     input   [41:0]   field1,      // プレイヤー1のコイン  idx = row*7 + col
     input   [41:0]   field2,      // プレイヤー2のコイン
     input            turn,        // 0=プレイヤー1 / 1=プレイヤー2 (動くコインの色)
+    // 動くコインの色
     input   [2:0]    cur_col,     // 上の段で待っている列
     input   [8:0]    fall_y,      // 落下量[px]
     input            mv_show,     // 動くコインを描くか
@@ -64,41 +65,60 @@ function in_circle;
     end
 endfunction
 
-/* ---------------- 盤面 (線・置かれたコイン) ---------------- */
+/* ---------------- マス目の計算 ---------------- */
 wire in_board = (iHCNT >= BOARD_X) && (iHCNT < BOARD_X + BOARD_W) &&
                 (iVCNT >= BOARD_Y) && (iVCNT < BOARD_Y + BOARD_H);
 
-wire [9:0] bx = iHCNT - BOARD_X;        // 盤面内の相対座標
+wire [9:0] bx = iHCNT - BOARD_X;             // 盤面の左上を (0,0) とした座標
 wire [9:0] by = iVCNT - BOARD_Y;
 
-wire [9:0] cx = bx / PITCH;             // 列番号 (0〜7, 7は右端の線)
-wire [9:0] cy = by / PITCH;             // 行番号 (0〜6, 6は下端の線)
-wire [5:0] px = bx % PITCH;             // マス内の位置 (0〜38) 0,1=線 / 2=隙間 / 3〜37=コイン / 38=隙間
-wire [5:0] py = by % PITCH;
+wire [2:0] col = bx / PITCH;                 // 列番号 0〜6 (7は右端の線)
+wire [2:0] row = by / PITCH;                 // 行番号 0〜5 (6は下端の線) ※0が一番上
+wire [5:0] px  = bx % PITCH;                 // マス内の位置 0,1=線 / 2=隙間 / 3〜37=コイン / 38=隙間
+wire [5:0] py  = by % PITCH;
 
-wire grid_line = in_board && ((px < 6'd2) || (py < 6'd2));
+/* ---------------- 盤面の線 ---------------- */
+wire grid_line = in_board && ((px < LINE) || (py < LINE));
 
-// コインの外接四角形 (px,py が 3〜37 の 35x35)
-wire cell_in  = in_board && (px >= 6'd3) && (px <= 6'd37) && (py >= 6'd3) && (py <= 6'd37)
-                         && (cx < 10'd7) && (cy < 10'd6);
-wire [5:0] lx = px - 6'd3;              // コインの中の座標 (0〜34)
-wire [5:0] ly = py - 6'd3;
-wire [5:0] idx = cy[2:0] * 6'd7 + cx[2:0];   // field の何ビット目か
+/* ---------------- 置かれたコイン ---------------- */
+// コインの外接四角形 (35x35) の中か
+wire cell_in = in_board && (col < 3'd7) && (row < 3'd6) &&
+               (px >= COIN_OFF) && (px < COIN_OFF + COIN_D) &&
+               (py >= COIN_OFF) && (py < COIN_OFF + COIN_D);
 
-wire coin_shape = in_circle(lx, ly);
-wire placed_p1  = cell_in && coin_shape && field1[idx];
-wire placed_p2  = cell_in && coin_shape && field2[idx];
+wire [5:0] lx  = px - COIN_OFF;              // コインの左上を (0,0) とした座標 (0〜34)
+wire [5:0] ly  = py - COIN_OFF;
+wire [5:0] idx = row * 6'd7 + col;           // field の何ビット目か
+
+wire in_coin   = cell_in && in_circle(lx, ly);
+wire placed_p1 = in_coin && field1[idx];
+wire placed_p2 = in_coin && field2[idx];
 
 /* ---------------- 横移動・落下中のコイン ---------------- */
-wire [9:0] mv_x0 = BOARD_X + {7'd0, cur_col} * PITCH + COIN_OFF;   // コインの左端
-wire [9:0] mv_y0 = LANE_Y + {1'b0, fall_y};                    // コインの上端
+wire [9:0] mv_x0 = BOARD_X + COIN_OFF + cur_col * PITCH;   // コインの左端
+wire [9:0] mv_y0 = LANE_Y + fall_y;                        // コインの上端
 
-wire mv_in_x = (iHCNT >= mv_x0) && (iHCNT < mv_x0 + COIN_D);
-wire mv_in_y = (iVCNT >= mv_y0) && (iVCNT < mv_y0 + COIN_D);
+wire mv_in = (iHCNT >= mv_x0) && (iHCNT < mv_x0 + COIN_D) &&
+             (iVCNT >= mv_y0) && (iVCNT < mv_y0 + COIN_D);
 wire [5:0] mlx = iHCNT - mv_x0;
 wire [5:0] mly = iVCNT - mv_y0;
 
-wire mv_coin = mv_show && mv_in_x && mv_in_y && in_circle(mlx, mly);
+wire mv_coin = mv_show && mv_in && in_circle(mlx, mly);
+
+/* ---------------- 盤面・コインの色付け ----------------
+ * 上に書いたものほど手前に表示される。
+ * 結果は play_rgb に入れて、下の「RGB出力」で画面に出す。
+ */
+reg [11:0] play_rgb;
+
+always @(*) begin
+    if (grid_line)       play_rgb = COL_LINE;                  // 線 (落下中のコインより手前)
+    else if (placed_p1)  play_rgb = COL_P1;                    // 置かれたコイン (赤)
+    else if (placed_p2)  play_rgb = COL_P2;                    // 置かれたコイン (黄)
+    else if (mv_coin)    play_rgb = turn ? COL_P2 : COL_P1;    // 動いているコイン
+    else if (in_board)   play_rgb = COL_BOARD;                 // 盤面の青
+    else                 play_rgb = COL_BLACK;                 // 背景
+end
 
 
 /*--------まさしくんstart------------*/
