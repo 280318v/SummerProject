@@ -9,8 +9,8 @@ module VGAIF(
     input   [9:0]    VCNT,
 
     /* field_update.v から */
-    input   [41:0]   field1,      // プレイヤー1のコイン  idx = row*7 + col
-    input   [41:0]   field2,      // プレイヤー2のコイン
+    input   [155:0]   field1,      // プレイヤー1のコイン  idx = row*7 + col
+    input   [155:0]   field2,      // プレイヤー2のコイン
     input            turn,        // 0=プレイヤー1 / 1=プレイヤー2 (動くコインの色)
     // 動くコインの色
     input   [2:0]    cur_col,     // 上の段で待っている列
@@ -88,8 +88,8 @@ wire cell_in = in_board && (col < 3'd7) && (row < 3'd6) &&
 
 wire [5:0] lx  = px - COIN_OFF;              // コインの左上を (0,0) とした座標 (0〜34)
 wire [5:0] ly  = py - COIN_OFF;
-wire [5:0] idx = row * 6'd7 + col;           // field の何ビット目か
-
+//wire [5:0] idx = row * 6'd7 + col;           // field の何ビット目か
+wire [7:0] idx = 8'd107 - row * 8'd13 + col; //field1,2[155:0]の場合 甫木元
 wire in_coin   = cell_in && in_circle(lx, ly);
 wire placed_p1 = in_coin && field1[idx];
 wire placed_p2 = in_coin && field2[idx];
