@@ -83,7 +83,7 @@ module CNT60(CLK, RST, EN, QH, QL, SW, turn_flag, last_tick, reload);
     end
 
     always @(posedge CLK) begin
-        if (RST|| reload)
+        if (RST||reload)
             turn_flag <= 1'b0;
         else if ((QH == 4'd0) && (QL == 4'd0) && last_tick)
             turn_flag <= 1'b1;
