@@ -24,6 +24,10 @@ wire   key0, key1;
 wire   p1_dec, p1_right, p1_down, p1_left;
 wire   p2_dec, p2_right, p2_down, p2_left;
 
+wire [2:0] SW;
+wire [1:0] KEY;
+reg [3:0] BIN;
+
 BTN_IN btn_in( .CLK(CLK), .RST(SW9), .nBIN(nBIN), 
     .BOUT({p1_left, p1_down, p1_right, p1_dec,
     p2_left, p2_down, p2_right, p2_dec, 
@@ -31,6 +35,8 @@ BTN_IN btn_in( .CLK(CLK), .RST(SW9), .nBIN(nBIN),
     sw2, sw1, sw0}), 
 	 .LEDR(LEDR[7:0])
 );
+
+
 
 // 1Hz生成器の接続
 wire EN1HZ;
@@ -75,13 +81,13 @@ always @(posedge CLK) begin
 end
 
 assign reload = (|SW) || (turn != prev_turn);
-CNT99 cnt99( .CLK(CLK), .RST(SW9), .EN(EN1HZ), .timer_zero(), reload,
+CNT99 cnt99( .CLK(CLK), .RST(SW9), .EN(EN1HZ), .timer_zero(timer_zero), .reload(reload),
     //output
-    last_tick, QH, QL, CD);
+    .last_tick(last_tick), .QH(QH99), .QL(QL99), .CD(CD));
 
-CNT60 cnt60( .CLK(CLK), .RST(SW9), EN, SW, reload, last_tick, 
+CNT60 cnt60( .CLK(CLK), .RST(SW9), .EN(CD), SW, .reload(reload), .last_tick(last_tick), 
     //output
-    QH, QL, turn_flag);
+    .QH(QH60), .QL(QL60), .turn_flag(turn_flag));
 /*end 甫木元*/
 
 //車制御の接続
@@ -111,7 +117,7 @@ CTL_UNIT ctl_unit( .CLK(CLK), .RST(SW9), .KEY({key1, key0}), .SW({sw2, sw1, sw0}
     .startstop(startstop)
 );
 
-CTL_COIN ctl_coin( .CLK(CKL), .RST(SW9), ctl, coin_state);
+//CTL_COIN ctl_coin( .CLK(CKL), .RST(SW9), ctl, coin_state);
 
 //フィールド更新の接続
 wire [9:0] SCORE1;
@@ -150,64 +156,18 @@ FIELD_UPDATE field_update(.CLK(CLK), .RST(SW9),
     .startstop()
 );
 */
-//end甫木元
 
-FIELD_UPDATE field_update( .CLK(CLK), .RST(SW9),
-    .coin1_move_x(coin1_move_x), .coin1_move_y(coin1_move_y),
-    .coin2_move_x(coin2_move_x), .coin2_move_y(coin2_move_y),
-    .tick_10ms(tick_10ms),
-    .thinking_flag(thinking_flag)
-    
-    .stage_1(stage_1), 
-    .stage_2(stage_2), 
-    .stage_3(stage_3),
-    .stage_4(stage_4), 
-    .stage_5(stage_5),
-    .stage_6(stage_6), 
-    .stage_7(stage_7),
-    .stage_8(stage_8), 
-    .stage_9(stage_9), 
-    .stage_10(stage_10), 
-    .stage_11(stage_11),
-    .stage_12(stage_12),
-    .stage_13(stage_13),
-    .stage_14(stage_14), 
-    .stage_15(stage_15), 
-    .stage_16(stage_16), 
-    .stage_17(stage_17),
-    .stage_18(stage_18),
-    .stage_19(stage_19),
-    .stage_20(stage_20),
-
-    .coin_stage_1(coin_stage_1), 
-    .coin_stage_2(coin_stage_2), 
-    .coin_stage_3(coin_stage_3),
-    .coin_stage_4(coin_stage_4), 
-    .coin_stage_5(coin_stage_5),
-    .coin_stage_6(coin_stage_6), 
-    .coin_stage_7(coin_stage_7),
-    .coin_stage_8(coin_stage_8), 
-    .coin_stage_9(coin_stage_9), 
-    .coin_stage_10(coin_stage_10), 
-    .coin_stage_11(coin_stage_11),
-    .coin_stage_12(coin_stage_12),
-    .coin_stage_13(coin_stage_13),
-    .coin_stage_14(coin_stage_14), 
-    .coin_stage_15(coin_stage_15), 
-    .coin_stage_16(coin_stage_16), 
-    .coin_stage_17(coin_stage_17),
-    .coin_stage_18(coin_stage_18),
-    .coin_stage_19(coin_stage_19),
-    .coin_stage_20(coin_stage_20),
-
-    .filed1(filed1),
-    .filed2(filed2),
-    .turn(coinnumber),
+FIELD_UPDATE field_update( .CLK(CLK), .RST(SW9), .game_run(game_run),
+        .dir_x(dir_x), .drop(drop), .tick_10ms(tick_10ms),
+        .winner(winner), .winner_done(winner_done), .turn_flag(turn_flag),
+        .field1(field1), .field2(field2), .i(i), .turn(turn),
+        .cur_col(cur_col), .fall_y(fall_y), .mv_show(mv_show),
+        .game_end(game_end), .draw_flag(draw_flag), .judge_req(judge_req),
+        .startstop(startstop)
 );
 
-//begin甫木元
-GAME_CTL game_ctl( .CLK(CLK), .RST(SW9), .display_mode(), .judge(), 
-    .turn(), .BIN(), .coin_state(), .turn_flag());
+// GAME_CTL game_ctl( .CLK(CLK), .RST(SW9), .display_mode(), .judge(), 
+//     .turn(), .BIN(), .coin_state(), .turn_flag());
 
 WINNER_TURN_CTL winner_turn_ctl( .CLK(CLK), .RST(SW9),
     .i(i),
