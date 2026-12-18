@@ -15,7 +15,7 @@ module CONNECT_FOR2 (
     // VGA
     output [3:0] VGA_R, VGA_G, VGA_B,
     // output       VGA_HS, VGA_VS
-    output       VGA_HS, VGA_VS,
+    output       VGA_HS, VGA_VS
 
     // LED
     // output [7:0] LEDR
@@ -108,7 +108,7 @@ DIR_DEC player2(  .CLK(CLK), .RST(SW9), .turn(turn),
 );
 
 // 選択した制限時間を保持
-wire reg[2:0] selected_sw;
+wire [2:0] reg selected_sw;
 always @(posedge CLK) begin
     if (SW9)
         selected_sw <= 3'b000;
