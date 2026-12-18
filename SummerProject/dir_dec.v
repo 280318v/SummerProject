@@ -15,7 +15,7 @@ wire left_btn  = turn ? p2_left  : p1_left;
 wire right_btn = turn ? p2_right : p1_right;
 //wire drop_btn  = turn ? p2_drop  : p1_drop;
 wire drop1_btn  = turn ? p2_drop  : p1_drop; //前のやつだと片方の入力しか受け付けなかった
-wire drop2_btn  = turn ? p1_drop : p2_drop;
+wire drop2_btn  = turn ? p1_drop : p2_drop; //left, rightは2bitとってるからいける？
 
 //出力方向を定義  ({left, right} の組み合わせ)
 localparam STOP  = 2'b00; //左右同時押しは何もしない
@@ -49,6 +49,7 @@ always @(posedge CLK) begin
             out_drop <= 1'b1;
         else
             out_drop <= 1'b0;  
+        //out_drop <= drop_btn;
     end
 end
 
