@@ -45,7 +45,7 @@ module CTL_UNIT( //ゲーム全体の制御部モジュール
         end else begin
             case (display_mode)
                 3'b000: begin
-                    if (SW != 3'b000 && ((BIN == 8'b00000001) || (BIN == 8'b00100000)))
+                    if (SW != 3'b000 && ((BIN == 8'b00000001) || (BIN == 8'b00010000)))
                         display_mode <= 3'b001;
                 end
                 3'b001: begin
