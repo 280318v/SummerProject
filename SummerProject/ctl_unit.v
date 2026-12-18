@@ -40,7 +40,7 @@ module CTL_UNIT( //ゲーム全体の制御部モジュール
 3’b010:対戦結果画面1P
 3’b011:対戦結果画面2P
 */
-    reg[2:0] SW_reg //レジスタ型のSWを用意
+    reg[2:0] SW_reg; //レジスタ型のSWを用意
     always @(posedge CLK) begin
         if(|SW) SW_reg <= SW; //SWをレジスタ型で保持 これにより立下り検知
         else if(RST) SW_reg <= 3'd0;
