@@ -18,7 +18,7 @@ module CONNECT_FOUR2 (
     output       VGA_HS, VGA_VS,
 
     // LED
-    output wire [7:0] LEDR
+    output wire [7:0] LED
 );
 //コントローラー接続確認
 assign LED[0] = ~nBIN[9];   // P1 決定
@@ -39,7 +39,6 @@ wire   p2_dec, p2_right, p2_down, p2_left;
 
 wire [2:0] SW;
 wire [1:0] KEY;
-reg [3:0] BIN;
 assign SW  = {sw2, sw1, sw0};
 assign KEY = {key1, key0};
 wire turn;
