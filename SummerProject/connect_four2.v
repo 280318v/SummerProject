@@ -2,7 +2,7 @@
 connect_four2 と field_update2.vで書いてる
 */
 
-module CONNECT_FOR2 (
+module CONNECT_FOUR2 (
     // クロック、リセット
     input CLK, SW9,
 
@@ -108,7 +108,7 @@ DIR_DEC player2(  .CLK(CLK), .RST(SW9), .turn(turn),
 );
 
 // 選択した制限時間を保持
-wire [2:0] reg selected_sw;
+reg [2:0] selected_sw;
 always @(posedge CLK) begin
     if (SW9)
         selected_sw <= 3'b000;
