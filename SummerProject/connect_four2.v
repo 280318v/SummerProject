@@ -62,6 +62,12 @@ wire winner_done;
 wire result_mode;
 wire new_game;
 wire game_run;
+
+wire [7:0] BIN;
+assign BIN = {
+    p2_right, p2_down, p2_left, p2_dec,
+    p1_right, p1_down, p1_left, p1_dec
+};
 BTN_IN btn_in( .CLK(CLK), .RST(SW9), .nBIN(nBIN), 
     .BOUT({p1_left, p1_down, p1_right, p1_dec,
     p2_left, p2_down, p2_right, p2_dec, 

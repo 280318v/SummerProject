@@ -8,6 +8,7 @@ module CTL_UNIT( //ゲーム全体の制御部モジュール
     //input   gameover2_flag, gameclear2_flag,
     //output  reg[2:0] current_mode,
     output  reg [2:0]display_mode
+    
     //output  reg startstop
 
     /*
@@ -39,13 +40,17 @@ module CTL_UNIT( //ゲーム全体の制御部モジュール
 3’b010:対戦結果画面1P
 3’b011:対戦結果画面2P
 */
+    reg[2:0] SW_reg //レジスタ型のSWを用意
     always @(posedge CLK) begin
+        if(|SW) SW_reg <= SW; //SWをレジスタ型で保持 これにより立下り検知
+        else if(RST) SW_reg <= 3'd0;
+
         if (RST) begin
             display_mode <= 3'b000;
         end else begin
             case (display_mode)
                 3'b000: begin
-                    if (SW != 3'b000 && ((BIN == 8'b00000001) || (BIN == 8'b00010000)))
+                    if (SW_reg != 3'b000 && ((BIN == 8'b00000001) || (BIN == 8'b00010000)))
                         display_mode <= 3'b001;
                 end
                 3'b001: begin
