@@ -1,13 +1,5 @@
-/*
-connect_four2 と field_update2.vで書いてる
-*/
-
-module CONNECT_FOUR2 (
+module CONNECT_FOUR2(
     // クロック、リセット
-    input CLK, SW9,
-
-    // ボタン
-    input [12:0] nBIN, //SW(0~2), KEY(3~13)
 
     // 7セグ
     output [6:0] HEX0, HEX1, HEX2, HEX3, HEX4, HEX5,
@@ -20,6 +12,13 @@ module CONNECT_FOUR2 (
     // LED
     // output [7:0] LEDR
 );
+reg CLK;
+initial CLK = 1'b0;
+always #10 CLK = ~CLK;
+    reg SW9;
+
+    // ボタン
+    reg [12:0] nBIN; //SW(0~2), KEY(3~13)s
 
 //スイッチ入力,チャタリング回路の接続
 //wire [12:0] BOUT;
@@ -31,7 +30,42 @@ wire   p2_dec, p2_right, p2_down, p2_left;
 wire [2:0] SW;
 wire [1:0] KEY;
 reg [3:0] BIN;
+assign SW  = {sw2, sw1, sw0};
+assign KEY = {key1, key0};
+wire turn;
+wire[1:0] winner, winner_flag;
+always @* begin
+    BIN = turn ? 4'b1000 : 4'b0000;
 
+    if      (p1_dec)   BIN = 4'b0001;
+    else if (p1_left)  BIN = 4'b0010;
+    else if (p1_down)  BIN = 4'b0011;
+    else if (p1_right) BIN = 4'b0100;
+
+    else if (p2_dec)   BIN = 4'b1001;
+    else if (p2_left)  BIN = 4'b1010;
+    else if (p2_down)  BIN = 4'b1011;
+    else if (p2_right) BIN = 4'b1100;
+end
+
+//不足文のwire
+wire [1:0] dir_x;
+wire drop;
+wire startstop;
+
+wire [7:0] i;
+wire [2:0] cur_col;
+wire [8:0] fall_y;
+
+wire mv_show;
+wire game_end;
+wire draw_flag;
+wire judge_req;
+wire winner_done;
+
+wire result_mode;
+wire new_game;
+wire game_run;
 BTN_IN btn_in( .CLK(CLK), .RST(SW9), .nBIN(nBIN), 
     .BOUT({p1_left, p1_down, p1_right, p1_dec,
     p2_left, p2_down, p2_right, p2_dec, 
@@ -58,6 +92,7 @@ GEN10HZ GEN10HZ( .CLK(CLK), .RST(SW9), .startstop(startstop),
 
 wire tick_10ms;
 
+assign winner_flag = game_end ? winner : 2'b00;
 CNT10MS cnt10ms( .CLK(CLK), .RST(SW9), .tick_10ms(tick_10ms));
 
 wire [3:0] QH60, QL60;
@@ -97,16 +132,21 @@ wire [1:0] coin1_move_x, coin1_move_y;
 wire [1:0] coin2_move_x, coin2_move_y;
 
 
-DIR_DEC player1( .CLK(CLK), .RST(SW9), .turn(turn),
+dir_dec dir_dec( .CLK(CLK), .RST(SW9), .turn(turn),
         .p1_left(p1_left), .p1_right(p1_right), .p1_drop(p1_down),
+        .p2_left(p2_left), .p2_right(p2_right), .p2_drop(p2_down),
         .out_x(dir_x), .out_drop(drop)        
 );
 
-DIR_DEC player2(  .CLK(CLK), .RST(SW9), .turn(turn),
-        .p2_left(p2_left), .p2_right(p2_right), .p2_drop(p2_down),
-        .out_x(dir_x), .out_drop(drop)
-);
+// dir_dec player2(  .CLK(CLK), .RST(SW9), .turn(turn),
+//         .p2_left(p2_left), .p2_right(p2_right), .p2_drop(p2_down),
+//         .out_x(dir_x), .out_drop(drop)
+// );
 
+wire select_valid;
+assign select_valid = (SW == 3'b001)
+                   || (SW == 3'b010)
+                   || (SW == 3'b100);
 // 選択した制限時間を保持
 reg [2:0] selected_sw;
 always @(posedge CLK) begin
@@ -116,7 +156,7 @@ always @(posedge CLK) begin
         selected_sw <= SW;
 end
 wire [2:0] display_mode;
-wire[1:0] winner, winner_flag;
+
 CTL_UNIT ctl_unit( .CLK(CLK), .RST(SW9), .KEY({key1, key0}), .SW(selected_sw),
     .BIN(BIN), .winner_flag(winner_flag),.display_mode(display_mode)
     // .left1_btn(p1_left), .down1_btn(p1_down), .right1_btn(p1_right), .dec1_btn(p1_dec),
@@ -130,8 +170,8 @@ CTL_UNIT ctl_unit( .CLK(CLK), .RST(SW9), .KEY({key1, key0}), .SW(selected_sw),
 //CTL_COIN ctl_coin( .CLK(CKL), .RST(SW9), ctl, coin_state);
 
 //フィールド更新の接続
-wire [156:0] field1;
-wire [156:0] field2;
+wire [155:0] field1;
+wire [155:0] field2;
 
 //begin甫木元
 assign result_mode = (display_mode == 3'b010)
@@ -141,7 +181,7 @@ assign result_mode = (display_mode == 3'b010)
 // KEY1による再対戦
 assign new_game = result_mode && (KEY == 2'b10);
 assign game_run = display_mode != 000 && !new_game;
-FIELD_UPDATE2 field_update2( .CLK(CLK), .RST(SW9), .game_run(game_run),
+field_update2 field_update2( .CLK(CLK), .RST(SW9), .game_run(game_run),
         .dir_x(dir_x), .drop(drop), .tick_10ms(tick_10ms),
         .winner(winner), .winner_done(winner_done), .turn_flag(turn_flag),
         .field1(field1), .field2(field2), .i(i), .turn(turn),
@@ -203,5 +243,4 @@ VGAIF v0 (
     .VGA_G(VGA_G),
     .VGA_B(VGA_B)
 );
-
 endmodule
