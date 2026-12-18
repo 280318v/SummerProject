@@ -47,17 +47,17 @@ module GAME_CTL(CLK, RST, display_mode, BIN, judge, turn, winner);
     turn: 1'b0 赤
         　1'b1 青
     */
-    always @* begin
-        if(RST) begin
-            turn <= 1'b0;//red
-        end
-        else if ((turn == 1'b0) && (judge == 1)) begin  //勝者判定を終えたらターン交代
-            turn_flag   <= 1'b1;
-        end
-        else if((turn == 1'b1) && (judge == 1)) begin
-            turn_flag <= 1'b0;
-        end
-    end
+    // always @* begin
+    //     if(RST) begin
+    //         turn <= 1'b0;//red
+    //     end
+    //     else if ((turn == 1'b0) && (judge == 1)) begin  //勝者判定を終えたらターン交代
+    //         turn_flag   <= 1'b1;
+    //     end
+    //     else if((turn == 1'b1) && (judge == 1)) begin
+    //         turn_flag <= 1'b0;
+    //     end
+    // end
 
     /*勝者フラグ*/
     /*

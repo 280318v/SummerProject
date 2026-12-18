@@ -1,4 +1,4 @@
-module COONECT_FOR (
+module CONNECT_FOR (
     // クロック、リセット
     input CLK, SW9,
 
@@ -35,7 +35,8 @@ BTN_IN btn_in( .CLK(CLK), .RST(SW9), .nBIN(nBIN),
     sw2, sw1, sw0}), 
 	 .LEDR(LEDR[7:0])
 );
-
+assign SW  = {sw2, sw1, sw0};
+assign KEY = {key1, key0};
 
 
 // 1Hz生成器の接続

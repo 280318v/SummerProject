@@ -1,4 +1,4 @@
-module field_update(
+module field_update2(
     input             CLK, RST,
     input             game_run,     // 1: ゲーム中 / 0: 盤面クリア (タイトル画面ができるまでは 1'b1 に固定でOK)
  

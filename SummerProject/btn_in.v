@@ -1,8 +1,7 @@
 module BTN_IN(
     input CLK, RST,
     input       [12:0] nBIN, //4botton*2,SW0,1,2,KEY0,1
-    output reg  [12:0] BOUT, //4botton*2,SW0,1,2, KEY0,1
-    output [7:0] LEDR
+    output reg  [12:0] BOUT//4botton*2,SW0,1,2, KEY0,1
 );
 //SWは立下りの瞬間だけをみて感知する
     reg[20:0] cnt;
@@ -42,5 +41,5 @@ module BTN_IN(
             BOUT <= temp; //BOUT[12:5], SW[2:0], KEY[1:0]
     end
        // 押している間だけ点灯 (押すと0なので ~ で反転)
-       assign LEDR[7:0] = ~ff1[12:5];
+    //    assign LEDR[7:0] = ~ff1[12:5];
 endmodule
