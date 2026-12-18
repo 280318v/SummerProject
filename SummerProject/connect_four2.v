@@ -44,19 +44,6 @@ assign SW  = {sw2, sw1, sw0};
 assign KEY = {key1, key0};
 wire turn;
 wire[1:0] winner, winner_flag;
-always @* begin
-    BIN = turn ? 4'b1000 : 4'b0000;
-
-    if      (p1_dec)   BIN = 4'b0001;
-    else if (p1_left)  BIN = 4'b0010;
-    else if (p1_down)  BIN = 4'b0011;
-    else if (p1_right) BIN = 4'b0100;
-
-    else if (p2_dec)   BIN = 4'b1001;
-    else if (p2_left)  BIN = 4'b1010;
-    else if (p2_down)  BIN = 4'b1011;
-    else if (p2_right) BIN = 4'b1100;
-end
 
 //不足文のwire
 wire [1:0] dir_x;

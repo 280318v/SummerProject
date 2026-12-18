@@ -1,6 +1,6 @@
 module CTL_UNIT( //ゲーム全体の制御部モジュール
     input   CLK, RST,
-    input[3:0] BIN,   //left1_btn, down1_btn, right1_btn, dec1_btn, left2_btn, down2_btn, right2_btn, dec2_btns,
+    input[7:0] BIN,   //left1_btn, down1_btn, right1_btn, dec1_btn, left2_btn, down2_btn, right2_btn, dec2_btns,
     input   [1:0]KEY,
     input   [2:0] SW,
     input [1:0] winner_flag,
@@ -11,17 +11,18 @@ module CTL_UNIT( //ゲーム全体の制御部モジュール
     //output  reg startstop
 
     /*
-    p1_no_input:4'b0000
-    p1_dec:4'b0001
-    p1_left:4'b0010
-    p1_down:4'b0011
-    p1_right:4'b0100
 
-    p2_no_input:4'b1000
-    p2_dec:4'b1001
-    p2_left:4'b1010
-    p2_down:4'b1011
-    p2_right:4'b1100
+
+    p1_no_input:8'b0000
+    p1_dec:8'b00000001
+    p1_left:8'b00000010
+    p1_down:8'b00000100
+    p1_right:8'b00001000
+
+    p2_dec:8'b00010000
+    p2_left:8'b00100000
+    p2_down:8'b01000000
+    p2_right:4'b10000000
 
     KEY0:2'b01
     KEY1:1'b10
@@ -44,7 +45,7 @@ module CTL_UNIT( //ゲーム全体の制御部モジュール
         end else begin
             case (display_mode)
                 3'b000: begin
-                    if (SW != 3'b000 && ((BIN == 4'b0001) || (BIN == 4'b1001)))
+                    if (SW != 3'b000 && ((BIN == 8'b00000001) || (BIN == 8'b00100000)))
                         display_mode <= 3'b001;
                 end
                 3'b001: begin
