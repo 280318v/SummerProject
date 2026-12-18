@@ -1,5 +1,13 @@
-module CONNECT_FOUR2(
+/*
+connect_four2 と field_update2.vで書いてる
+*/
+
+module CONNECT_FOUR2 (
     // クロック、リセット
+    input CLK, SW9,
+
+    // ボタン
+    input [12:0] nBIN, //SW(0~2), KEY(3~13)
 
     // 7セグ
     output [6:0] HEX0, HEX1, HEX2, HEX3, HEX4, HEX5,
@@ -7,18 +15,20 @@ module CONNECT_FOUR2(
     // VGA
     output [3:0] VGA_R, VGA_G, VGA_B,
     // output       VGA_HS, VGA_VS
-    output       VGA_HS, VGA_VS
+    output       VGA_HS, VGA_VS,
 
     // LED
-    // output [7:0] LEDR
+    output wire [7:0] LEDR
 );
-reg CLK;
-initial CLK = 1'b0;
-always #10 CLK = ~CLK;
-    reg SW9;
-
-    // ボタン
-    reg [12:0] nBIN; //SW(0~2), KEY(3~13)s
+//コントローラー接続確認
+assign LED[0] = ~nBIN[9];   // P1 決定
+assign LED[1] = ~nBIN[10];  // P1 右
+assign LED[2] = ~nBIN[11];  // P1 下
+assign LED[3] = ~nBIN[12];  // P1 左
+assign LED[4] = ~nBIN[5];   // P2 決定
+assign LED[5] = ~nBIN[6];   // P2 右
+assign LED[6] = ~nBIN[7];   // P2 下
+assign LED[7] = ~nBIN[8];   // P2 左
 
 //スイッチ入力,チャタリング回路の接続
 //wire [12:0] BOUT;

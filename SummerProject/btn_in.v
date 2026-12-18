@@ -1,7 +1,8 @@
 module BTN_IN(
     input CLK, RST,
     input       [12:0] nBIN, //4botton*2,SW0,1,2,KEY0,1
-    output reg  [12:0] BOUT//4botton*2,SW0,1,2, KEY0,1
+    output reg  [12:0] BOUT,//4botton*2,SW0,1,2, KEY0,1
+    output [7:0] LEDR
 );
 //SWは立下りの瞬間だけをみて感知する
     reg[20:0] cnt;
