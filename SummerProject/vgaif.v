@@ -181,6 +181,11 @@ function [4:0] font_row;
             "5": bitmap = {5'b11111, 5'b10000, 5'b11110, 5'b00001, 5'b00001, 5'b10001, 5'b01110};
             ":": bitmap = {5'b00000, 5'b00100, 5'b00100, 5'b00000, 5'b00100, 5'b00100, 5'b00000};
             " ": bitmap = {5'b00000, 5'b00000, 5'b00000, 5'b00000, 5'b00000, 5'b00000, 5'b00000};
+            "P": bitmap = {5'b11110, 5'b10001, 5'b10001, 5'b11110, 5'b10000, 5'b10000, 5'b10000};
+            "K": bitmap = {5'b10001, 5'b10010, 5'b10100, 5'b11000, 5'b10100, 5'b10010, 5'b10001};
+            "E": bitmap = {5'b11111, 5'b10000, 5'b10000, 5'b11110, 5'b10000, 5'b10000, 5'b11111};
+            "Y": bitmap = {5'b10001, 5'b10001, 5'b01010, 5'b00100, 5'b00100, 5'b00100, 5'b00100};
+            "y": bitmap = {5'b00000, 5'b10001, 5'b10001, 5'b10001, 5'b01111, 5'b00001, 5'b01110};
             default: bitmap = {7{5'b00000}};
         endcase
         case (row_no)
@@ -317,6 +322,116 @@ wire option_pixel =
     (opt1_area && (opt1_px < 3'd5) && opt1_mask[3'd4 - opt1_px]) ||
     (opt2_area && (opt2_px < 3'd5) && opt2_mask[3'd4 - opt2_px]);
 
+
+/* ---------------- 対戦結果画面 ---------------- */
+// CTL_UNIT: 010 = P1勝利、011 = P2勝利
+localparam [2:0] RESULT_P1_MODE = 3'b010,
+                 RESULT_P2_MODE = 3'b011;
+
+// Winner  1P / Winner  2P：10文字、横縦4倍
+localparam [9:0] RESULT_X = 10'd200,
+                 RESULT_Y = 10'd200;
+
+// 操作説明：27文字、横縦2倍
+localparam [9:0] RESULT_MENU_X = 10'd158,
+                 RESULT_MENU0_Y = 10'd350,
+                 RESULT_MENU1_Y = 10'd374;
+
+function [7:0] result_char;
+    input [4:0] n;
+    input p2_win;
+    begin
+        case (n)
+            5'd0: result_char = "W";
+            5'd1: result_char = "i";
+            5'd2: result_char = "n";
+            5'd3: result_char = "n";
+            5'd4: result_char = "e";
+            5'd5: result_char = "r";
+            5'd8: result_char = p2_win ? "2" : "1";
+            5'd9: result_char = "P";
+            default: result_char = " ";
+        endcase
+    end
+endfunction
+
+// 1行目：Select Thinking Time : Key0
+// 2行目：Continue             : KEY1
+function [7:0] result_menu_char;
+    input line_no;    // 0 = KEY0の案内、1 = KEY1の案内
+    input [4:0] n;
+    begin
+        if (n < 5'd20) begin
+            if (!line_no)
+                result_menu_char = head_char(n);
+            else begin
+                case (n)
+                    5'd0: result_menu_char = "C";
+                    5'd1: result_menu_char = "o";
+                    5'd2: result_menu_char = "n";
+                    5'd3: result_menu_char = "t";
+                    5'd4: result_menu_char = "i";
+                    5'd5: result_menu_char = "n";
+                    5'd6: result_menu_char = "u";
+                    5'd7: result_menu_char = "e";
+                    default: result_menu_char = " ";
+                endcase
+            end
+        end
+        else begin
+            case (n)
+                5'd21: result_menu_char = ":";
+                5'd23: result_menu_char = "K";
+                5'd24: result_menu_char = line_no ? "E" : "e";
+                5'd25: result_menu_char = line_no ? "Y" : "y";
+                5'd26: result_menu_char = line_no ? "1" : "0";
+                default: result_menu_char = " ";
+            endcase
+        end
+    end
+endfunction
+
+// 勝者表示の画素判定
+wire result_area = (iHCNT >= RESULT_X) &&
+                   (iHCNT < RESULT_X + 10'd240) &&
+                   (iVCNT >= RESULT_Y) &&
+                   (iVCNT < RESULT_Y + 10'd28);
+
+wire [9:0] result_xunit = (iHCNT - RESULT_X) >> 2;
+wire [4:0] result_index = result_xunit / 10'd6;
+wire [2:0] result_px = result_xunit % 10'd6;
+wire [2:0] result_py = (iVCNT - RESULT_Y) >> 2;
+
+wire [4:0] result_mask =
+    font_row(result_char(result_index, display_mode == RESULT_P2_MODE),
+             result_py);
+
+wire result_pixel = result_area &&
+                    (result_px < 3'd5) &&
+                    result_mask[3'd4 - result_px];
+
+// 操作説明の画素判定
+wire result_menu_line = (iVCNT >= RESULT_MENU1_Y);
+wire [9:0] result_menu_y = result_menu_line ?
+                           RESULT_MENU1_Y : RESULT_MENU0_Y;
+
+wire result_menu_area = (iHCNT >= RESULT_MENU_X) &&
+                        (iHCNT < RESULT_MENU_X + 10'd324) &&
+                        (iVCNT >= result_menu_y) &&
+                        (iVCNT < result_menu_y + 10'd14);
+
+wire [9:0] result_menu_unit = (iHCNT - RESULT_MENU_X) >> 1;
+wire [4:0] result_menu_index = result_menu_unit / 10'd6;
+wire [2:0] result_menu_px = result_menu_unit % 10'd6;
+wire [2:0] result_menu_py = (iVCNT - result_menu_y) >> 1;
+
+wire [4:0] result_menu_mask =
+    font_row(result_menu_char(result_menu_line, result_menu_index),
+             result_menu_py);
+
+wire result_menu_pixel = result_menu_area &&
+                         (result_menu_px < 3'd5) &&
+                         result_menu_mask[3'd4 - result_menu_px];
 
 /* ---------------- RGB出力 ---------------- */
 reg [11:0] vga_rgb;
