@@ -447,6 +447,14 @@ always @(posedge PCK) begin
     else if(!video_active) begin
         vga_rgb <= COL_BLACK;  //表示領域外は黒
     end
+    else if ((display_mode == RESULT_P1_MODE) ||
+         (display_mode == RESULT_P2_MODE)) begin
+
+    if (result_pixel || result_menu_pixel)
+        vga_rgb <= COL_RED;
+    else
+        vga_rgb <= COL_BLACK;
+    end
     else if(display_mode == TIME_SELECT_MODE) begin
         //時間選択画面は文字は赤、枠とその他画素は黒
         if (title_pixel || head_pixel || option_pixel)
