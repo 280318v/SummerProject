@@ -188,7 +188,7 @@ function [4:0] font_row;
             "y": bitmap = {5'b00000, 5'b10001, 5'b10001, 5'b10001, 5'b01111, 5'b00001, 5'b01110};
             default: bitmap = {7{5'b00000}};
         endcase
-        case (row_no)
+        case (row_no)//何行目を表示するか
             3'd0: font_row = bitmap[34:30];
             3'd1: font_row = bitmap[29:25];
             3'd2: font_row = bitmap[24:20];
