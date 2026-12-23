@@ -1,6 +1,6 @@
 module CNT60(CLK, RST, EN, QH, QL, SW, turn_flag, last_tick, reload);
     input CLK, RST;
-    input EN;
+    input EN;//cnt99のCD信号
     input[2:0] SW;
     input last_tick;
     input reload;   //reloadはトップから
