@@ -1,4 +1,4 @@
-This is e-upTeX, Version 3.141592653-p4.1.2-u2.02-251130-2.6 (utf8.sjis) (TeX Live 2026) (preloaded format=platex 2026.4.10)  24 DEC 2026 21:28
+This is e-upTeX, Version 3.141592653-p4.1.2-u2.02-251130-2.6 (utf8.sjis) (TeX Live 2026) (preloaded format=platex 2026.4.10)  24 DEC 2026 21:48
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -828,8 +828,14 @@ File: tikzlibrarypositioning.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 )
 Package hyperref Info: Option `colorlinks' set `true' on input line 176.
 Package translations Info: No language package found. I am going to use `english' as default language. on input line 192.
+ (./ä¸­é–“.aux
 
-No file ä¸­é–“.aux.
+LaTeX Warning: Label `GPIO1' multiply defined.
+
+
+LaTeX Warning: Label `GPIO1' multiply defined.
+
+)
 \openout1 = `ä¸­é–“.aux'.
 
 LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 192.
@@ -855,13 +861,11 @@ LaTeX Font Info:    ... okay on input line 192.
 LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 192.
 LaTeX Font Info:    ... okay on input line 192.
 Package hyperref Info: Link coloring ON on input line 192.
+ (./ä¸­é–“.out) (./ä¸­é–“.out)
 \@outlinefile=\write5
 \openout5 = `ä¸­é–“.out'.
 
-
-Package hyperref Warning: Rerun to get /PageLabels entry.
-
-(c:/texlive/2026/texmf-dist/tex/latex/pdflscape/pdflscape.sty
+ (c:/texlive/2026/texmf-dist/tex/latex/pdflscape/pdflscape.sty
 Package: pdflscape 2025-06-23 v0.14 Display of landscape pages in PDF
  (c:/texlive/2026/texmf-dist/tex/latex/pdflscape/pdflscape-nometadata.sty
 Package: pdflscape-nometadata 2025-06-23 v0.14 Display of landscape pages in PDF (HO)
@@ -899,9 +903,10 @@ LaTeX Font Info:    Font shape `JT1/mc/m/n' will be
 LaTeX Font Info:    Font shape `JY1/mc/m/n' will be
 (Font)              scaled to size 17.0pt on input line 194.
 LaTeX Font Info:    Font shape `JT1/mc/m/n' will be
-(Font)              scaled to size 12.0pt on input line 194.
+(Font)              scaled to size 14.0pt on input line 194.
 LaTeX Font Info:    Font shape `JY1/mc/m/n' will be
-(Font)              scaled to size 12.0pt on input line 194.
+(Font)              scaled to size 14.0pt on input line 194.
+LaTeX Font Info:    Calculating math sizes for size <14> on input line 194.
 LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 194.
  (c:/texlive/2026/texmf-dist/tex/latex/lm/ot1lmr.fd
 File: ot1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
@@ -919,15 +924,15 @@ LaTeX Font Info:    Trying to load font information for OMX+lmex on input line 1
 File: omxlmex.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <12> on input line 194.
+(Font)              <14> on input line 194.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <8> on input line 194.
+(Font)              <9.79996> on input line 194.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <6> on input line 194.
+(Font)              <7> on input line 194.
 LaTeX Font Info:    Font shape `JY1/mc/m/n' will be
-(Font)              scaled to size 8.0pt on input line 194.
+(Font)              scaled to size 9.79996pt on input line 194.
 LaTeX Font Info:    Font shape `JY1/mc/m/n' will be
-(Font)              scaled to size 6.0pt on input line 194.
+(Font)              scaled to size 7.0pt on input line 194.
 LaTeX Font Info:    Trying to load font information for U+msa on input line 194.
  (c:/texlive/2026/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
@@ -937,9 +942,12 @@ LaTeX Font Info:    Trying to load font information for U+msb on input line 194.
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
 LaTeX Font Info:    Font shape `JT1/mc/m/n' will be
-(Font)              scaled to size 14.0pt on input line 203.
+(Font)              scaled to size 12.0pt on input line 194.
 LaTeX Font Info:    Font shape `JY1/mc/m/n' will be
-(Font)              scaled to size 14.0pt on input line 203.
+(Font)              scaled to size 12.0pt on input line 194.
+ [1
+
+]
 LaTeX Font Info:    Font shape `JT1/gt/m/n' will be
 (Font)              scaled to size 14.0pt on input line 203.
 LaTeX Font Info:    Font shape `JY1/gt/m/n' will be
@@ -956,14 +964,11 @@ LaTeX Font Info:    Font shape `JY1/gt/bx/n' in size <16> not available
 (Font)              Font shape `JY1/gt/m/n' tried instead on input line 204.
 LaTeX Font Info:    Font shape `JY1/gt/m/n' will be
 (Font)              scaled to size 16.0pt on input line 204.
-
-No file ä¸­é–“.toc.
+ (./ä¸­é–“.toc [1])
 \tf@toc=\write6
 \openout6 = `ä¸­é–“.toc'.
 
-[1
-
-]
+ [2]
 LaTeX Font Info:    Font shape `JT1/mc/m/n' will be
 (Font)              scaled to size 16.0pt on input line 209.
 LaTeX Font Info:    Font shape `JY1/mc/m/n' will be
@@ -984,288 +989,103 @@ LaTeX Font Info:    Font shape `JY1/gt/bx/n' in size <13> not available
 (Font)              Font shape `JY1/gt/m/n' tried instead on input line 217.
 LaTeX Font Info:    Font shape `JY1/gt/m/n' will be
 (Font)              scaled to size 13.0pt on input line 217.
-LaTeX Font Info:    Trying to load font information for TS1+lmr on input line 218.
+LaTeX Font Info:    Trying to load font information for TS1+lmr on input line 219.
  (c:/texlive/2026/texmf-dist/tex/latex/lm/ts1lmr.fd
 File: ts1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 File: hoge.png Graphic file (type bmp)
 <hoge.png>
- [2
+ [3
 
 ]
 LaTeX Font Info:    Font shape `JT1/gt/m/n' will be
-(Font)              scaled to size 10.0pt on input line 256.
+(Font)              scaled to size 10.0pt on input line 257.
 LaTeX Font Info:    Font shape `JY1/gt/m/n' will be
-(Font)              scaled to size 10.0pt on input line 256.
-LaTeX Font Info:    Trying to load font information for T1+lmss on input line 256.
+(Font)              scaled to size 10.0pt on input line 257.
+LaTeX Font Info:    Trying to load font information for T1+lmss on input line 257.
  (c:/texlive/2026/texmf-dist/tex/latex/lm/t1lmss.fd
 File: t1lmss.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Font shape `JT1/gt/bx/n' in size <10> not available
-(Font)              Font shape `JT1/gt/m/n' tried instead on input line 256.
+(Font)              Font shape `JT1/gt/m/n' tried instead on input line 257.
 LaTeX Font Info:    Font shape `JT1/gt/m/n' will be
-(Font)              scaled to size 10.0pt on input line 256.
+(Font)              scaled to size 10.0pt on input line 257.
 LaTeX Font Info:    Font shape `JY1/gt/bx/n' in size <10> not available
-(Font)              Font shape `JY1/gt/m/n' tried instead on input line 256.
+(Font)              Font shape `JY1/gt/m/n' tried instead on input line 257.
 LaTeX Font Info:    Font shape `JY1/gt/m/n' will be
-(Font)              scaled to size 10.0pt on input line 256.
- [3]
-LaTeX Font Info:    Font shape `JT1/mc/bx/n' in size <10> not available
-(Font)              Font shape `JT1/gt/m/n' tried instead on input line 267.
-LaTeX Font Info:    Font shape `JT1/gt/m/n' will be
-(Font)              scaled to size 10.0pt on input line 267.
-LaTeX Font Info:    Font shape `JY1/mc/bx/n' in size <10> not available
-(Font)              Font shape `JY1/gt/m/n' tried instead on input line 267.
-LaTeX Font Info:    Font shape `JY1/gt/m/n' will be
-(Font)              scaled to size 10.0pt on input line 267.
-
-
-LaTeX Warning: Reference `rule1' on page 4 undefined on input line 267.
-
-
-LaTeX Warning: Reference `rule2' on page 4 undefined on input line 267.
-
-
-LaTeX Warning: Reference `rule3' on page 4 undefined on input line 267.
-
+(Font)              scaled to size 10.0pt on input line 257.
+ [4]
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10> on input line 274.
+(Font)              <10> on input line 275.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <7> on input line 274.
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <5> on input line 274.
+(Font)              <5> on input line 275.
 LaTeX Font Info:    Font shape `JY1/mc/m/n' will be
-(Font)              scaled to size 7.0pt on input line 274.
-LaTeX Font Info:    Font shape `JY1/mc/m/n' will be
-(Font)              scaled to size 5.0pt on input line 274.
+(Font)              scaled to size 5.0pt on input line 275.
 
-Overfull \hbox (96.63182pt too wide) in paragraph at lines 274--282
+Overfull \hbox (96.63182pt too wide) in paragraph at lines 275--283
  [][] 
  []
 
-
-LaTeX Warning: Reference `a' on page 4 undefined on input line 317.
-
-
-LaTeX Warning: Reference `b' on page 4 undefined on input line 317.
-
-
-LaTeX Warning: File `red.png' not found on input line 325.
-
-
-c:/Users/kohar/Desktop/iwataLAB/SummerProject/verilogcode_GitHub/LaTeX/’†ŠÔ.tex:325: LaTeX Error: Cannot determine size of graphic in red.xbb (no BoundingBox).
-
-See the LaTeX manual or LaTeX Companion for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.325 ...egraphics[width=0.9\columnwidth]{red.png}
-                                                  
-Try typing  <return>  to proceed.
-If that doesn't work, type  X <return>  to quit.
-
-File: red.png Graphic file (type bmp)
-<red.png>
-
-LaTeX Warning: File `black.png' not found on input line 331.
-
-
-c:/Users/kohar/Desktop/iwataLAB/SummerProject/verilogcode_GitHub/LaTeX/’†ŠÔ.tex:331: LaTeX Error: Cannot determine size of graphic in black.xbb (no BoundingBox).
-
-See the LaTeX manual or LaTeX Companion for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.331 ...raphics[width=0.9\columnwidth]{black.png}
-                                                  
-Try typing  <return>  to proceed.
-If that doesn't work, type  X <return>  to quit.
-
-File: black.png Graphic file (type bmp)
-<black.png>
+File: hoge.png Graphic file (type bmp)
+<hoge.png>
+File: hoge.png Graphic file (type bmp)
+<hoge.png>
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-[4] [5]
-Overfull \hbox (17.18733pt too wide) in paragraph at lines 405--421
+[5] [6]
+Overfull \hbox (17.18733pt too wide) in paragraph at lines 406--422
  [] 
  []
 
-
-LaTeX Warning: Reference `select' on page 6 undefined on input line 427.
-
-
-LaTeX Warning: File `select.png' not found on input line 434.
-
-
-c:/Users/kohar/Desktop/iwataLAB/SummerProject/verilogcode_GitHub/LaTeX/’†ŠÔ.tex:434: LaTeX Error: Cannot determine size of graphic in select.xbb (no BoundingBox).
-
-See the LaTeX manual or LaTeX Companion for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.434 ...graphics[width=0.8\linewidth]{select.png}
-                                                  
-Try typing  <return>  to proceed.
-If that doesn't work, type  X <return>  to quit.
-
-File: select.png Graphic file (type bmp)
-<select.png>
-[6]
-
-LaTeX Warning: Reference `battle' on page 7 undefined on input line 440.
-
-
-LaTeX Warning: File `battle.png' not found on input line 451.
-
-
-c:/Users/kohar/Desktop/iwataLAB/SummerProject/verilogcode_GitHub/LaTeX/’†ŠÔ.tex:451: LaTeX Error: Cannot determine size of graphic in battle.xbb (no BoundingBox).
-
-See the LaTeX manual or LaTeX Companion for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.451 ...graphics[width=0.8\linewidth]{battle.png}
-                                                  
-Try typing  <return>  to proceed.
-If that doesn't work, type  X <return>  to quit.
-
-File: battle.png Graphic file (type bmp)
-<battle.png>
+File: hoge.png Graphic file (type bmp)
+<hoge.png>
 [7]
-
-LaTeX Warning: Reference `winner1' on page 8 undefined on input line 457.
-
-
-LaTeX Warning: Reference `winner2' on page 8 undefined on input line 458.
-
-
-LaTeX Warning: File `winner1.png' not found on input line 465.
-
-
-c:/Users/kohar/Desktop/iwataLAB/SummerProject/verilogcode_GitHub/LaTeX/’†ŠÔ.tex:465: LaTeX Error: Cannot determine size of graphic in winner1.xbb (no BoundingBox).
-
-See the LaTeX manual or LaTeX Companion for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.465 ...raphics[width=0.8\linewidth]{winner1.png}
-                                                  
-Try typing  <return>  to proceed.
-If that doesn't work, type  X <return>  to quit.
-
-File: winner1.png Graphic file (type bmp)
-<winner1.png>
-
-LaTeX Warning: File `winner2.png' not found on input line 471.
-
-
-c:/Users/kohar/Desktop/iwataLAB/SummerProject/verilogcode_GitHub/LaTeX/’†ŠÔ.tex:471: LaTeX Error: Cannot determine size of graphic in winner2.xbb (no BoundingBox).
-
-See the LaTeX manual or LaTeX Companion for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.471 ...raphics[width=0.8\linewidth]{winner2.png}
-                                                  
-Try typing  <return>  to proceed.
-If that doesn't work, type  X <return>  to quit.
-
-File: winner2.png Graphic file (type bmp)
-<winner2.png>
-[8] [9]
-
-LaTeX Warning: File `block.png' not found on input line 495.
-
-
-c:/Users/kohar/Desktop/iwataLAB/SummerProject/verilogcode_GitHub/LaTeX/’†ŠÔ.tex:495: LaTeX Error: Cannot determine size of graphic in block.xbb (no BoundingBox).
-
-See the LaTeX manual or LaTeX Companion for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.495 ...egraphics[width=1.0\linewidth]{block.png}
-                                                  
-Try typing  <return>  to proceed.
-If that doesn't work, type  X <return>  to quit.
-
-File: block.png Graphic file (type bmp)
-<block.png>
-[10]
-
-LaTeX Warning: Reference `btn_in' on page 11 undefined on input line 503.
+File: hoge.png Graphic file (type bmp)
+<hoge.png>
+File: hoge.png Graphic file (type bmp)
+<hoge.png>
+File: hoge.png Graphic file (type bmp)
+<hoge.png>
+ [8] [9]
+File: hoge.png Graphic file (type bmp)
+<hoge.png>
+ [10]
+Overfull \hbox (36.2069pt too wide) in paragraph at lines 538--551
+ [] 
+ []
 
 [11]
-
-LaTeX Warning: Reference `cnt10ms' on page 12 undefined on input line 532.
-
-
-Overfull \hbox (36.2069pt too wide) in paragraph at lines 537--550
+Overfull \hbox (95.37352pt too wide) in paragraph at lines 588--613
  [] 
  []
-
-
-LaTeX Warning: Reference `gen10hz' on page 12 undefined on input line 556.
 
 [12]
-
-LaTeX Warning: Reference `cnt99' on page 13 undefined on input line 582.
-
-
-Overfull \hbox (95.37352pt too wide) in paragraph at lines 587--612
- [] 
- []
-
-
-LaTeX Warning: Reference `cnt60' on page 13 undefined on input line 617.
-
-
-Overfull \hbox (3.67908pt too wide) in paragraph at lines 622--646
+Overfull \hbox (3.67908pt too wide) in paragraph at lines 623--647
  [] 
  []
 
 [13]
-
-LaTeX Warning: Reference `seg7dev' on page 14 undefined on input line 652.
-
-
-LaTeX Warning: Reference `dir_dec' on page 14 undefined on input line 674.
+Overfull \hbox (22.29012pt too wide) in paragraph at lines 680--710
+ [] 
+ []
 
 
-Overfull \hbox (22.29012pt too wide) in paragraph at lines 679--709
+Overfull \hbox (39.23433pt too wide) in paragraph at lines 721--769
  [] 
  []
 
 [14]
-
-LaTeX Warning: Reference `field_update' on page 15 undefined on input line 715.
-
-
-Overfull \hbox (39.23433pt too wide) in paragraph at lines 720--768
+Overfull \hbox (17.84537pt too wide) in paragraph at lines 780--803
  [] 
  []
 
 [15]
-
-LaTeX Warning: Reference `winner_turn_ctl' on page 16 undefined on input line 774.
-
-
-Overfull \hbox (17.84537pt too wide) in paragraph at lines 779--802
+Overfull \hbox (2.03992pt too wide) in paragraph at lines 847--881
  [] 
  []
 
-[16]
-
-LaTeX Warning: Reference `ctl_unit' on page 17 undefined on input line 807.
-
-
-LaTeX Warning: Reference `vgaif' on page 17 undefined on input line 841.
-
-[17]
-
-LaTeX Warning: Reference `syncgen' on page 18 undefined on input line 887.
-
-[18] [19] [20] (./ä¸­é–“.aux)
+[16] [17] [18] [19] (./ä¸­é–“.aux)
  ***********
 pLaTeX2e <2023-02-14>+1, based on
 LaTeX2e <2025-11-01>
@@ -1273,27 +1093,18 @@ L3 programming layer <2026-03-20>
  ***********
 
 
-LaTeX Warning: There were undefined references.
+LaTeX Warning: There were multiply-defined labels.
 
-
-LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
-
-
-Package rerunfilecheck Warning: File `ä¸­é–“.out' has changed.
-(rerunfilecheck)                Rerun to get outlines right
-(rerunfilecheck)                or use package `bookmark'.
-
-Package rerunfilecheck Info: Checksums for `ä¸­é–“.out':
-(rerunfilecheck)             Before: <no file>
-(rerunfilecheck)             After:  CDD70C911DDEE30E3A2D0BFC13E4BDE9;4017.
+Package rerunfilecheck Info: File `ä¸­é–“.out' has not changed.
+(rerunfilecheck)             Checksum: CDD70C911DDEE30E3A2D0BFC13E4BDE9;4017.
  ) 
 Here is how much of TeX's memory you used:
- 34104 strings out of 467995
- 743026 string characters out of 5434490
- 1117362 words of memory out of 5000000
- 62649 multiletter control sequences out of 15000+600000
- 759468 words of font info for 134 fonts, out of 8000000 for 9000
+ 33766 strings out of 467995
+ 736605 string characters out of 5434490
+ 1124038 words of memory out of 5000000
+ 62324 multiletter control sequences out of 15000+600000
+ 752016 words of font info for 127 fonts, out of 8000000 for 9000
  929 hyphenation exceptions out of 8191
- 85i,9n,103p,937b,1170s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 85i,9n,103p,937b,1266s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on ä¸­é–“.dvi (20 pages, 65004 bytes).
+Output written on ä¸­é–“.dvi (20 pages, 92924 bytes).

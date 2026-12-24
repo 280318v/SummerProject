@@ -1,4 +1,4 @@
-\documentclass[platex,dvipdfmx,paper=a4paper]{jlreq}
+\documentclass[platex,dvipdfmx,paper=a4paper,titlepage]{jlreq}
 \usepackage{amsmath}
 \usepackage{amssymb}
 \usepackage{amsthm}
@@ -215,15 +215,16 @@
 \section{開発環境}
     \subsection{ハードウェア}
         \begin{itemize}
+            
             \item 研究室PC\_大峯
                 \begin{itemize}
-                    \item 
-                    \item
+                    \item CPU：Intel(R) Core(TM) i3-6100U CPU @ 2.30GHz
+                    \item メモリ：8GB
                 \end{itemize}
     
             \item 研究室PC\_甫木元
                 \begin{itemize}
-                    \item Intel(R) Core(TM) i7-9700 CPU@3.00GHz
+                    \item CPU：Intel(R) Core(TM) i7-9700 CPU@3.00GHz
                     \item メモリ：16GB
                 \end{itemize}
     
@@ -322,13 +323,13 @@
         \centering
         \begin{minipage}[b]{0.49\columnwidth}
             \centering
-            \includegraphics[width=0.9\columnwidth]{red.png}
+            \includegraphics[width=0.9\columnwidth]{hoge.png}
             \caption{player1 GPIO入力装置}
             \label{a}
         \end{minipage}
         \begin{minipage}[b]{0.49\columnwidth}
             \centering
-            \includegraphics[width=0.9\columnwidth]{black.png}
+            \includegraphics[width=0.9\columnwidth]{hoge.png}
             \caption{player2 GPIO入力装置}
             \label{b}
         \end{minipage}
@@ -431,7 +432,7 @@
         対戦結果画面状態へ遷移する．
         \begin{figure}[H]
             \centering
-            \includegraphics[width=0.8\linewidth]{select.png}
+            \includegraphics[width=0.8\linewidth]{hoge.png}
             \caption{タイトルセレクト画面}
             \label{select}
         \end{figure}
@@ -448,7 +449,7 @@
 
         \begin{figure}[H]
             \centering
-            \includegraphics[width=0.8\linewidth]{battle.png}
+            \includegraphics[width=0.8\linewidth]{hoge.png}
             \caption{対戦画面}
             \label{battle}
         \end{figure}
@@ -462,13 +463,13 @@
         KEY1を押下することで対戦画面状態へ遷移する．
         \begin{figure}[H]
             \centering
-            \includegraphics[width=0.8\linewidth]{winner1.png}
+            \includegraphics[width=0.8\linewidth]{hoge.png}
             \caption{対戦結果画面(1P)}
             \label{winner1}
         \end{figure}
                 \begin{figure}[H]
             \centering
-            \includegraphics[width=0.8\linewidth]{winner2.png}
+            \includegraphics[width=0.8\linewidth]{hoge.png}
             \caption{対戦結果画面(2P)}
             \label{winner2}
         \end{figure}
@@ -492,7 +493,7 @@
         以下に，ブロック図を示す．
         \begin{figure}[H]
             \centering
-            \includegraphics[width=1.0\linewidth]{block.png}
+            \includegraphics[width=1.0\linewidth]{hoge.png}
             \caption{ブロック図}
             \label{block}
         \end{figure}
@@ -847,15 +848,15 @@
                 \hline
                     ポート名 & 入出力 & ビット幅 & 説明\\
                     \hline\hline
-                    PCK & input & 1 & \\
+                                        PCK & input & 1 & syncgenからの入力信号・25MHzのピクセルクロック\\
                     \hline
                     RST & input & 1 & リセット信号\\
                     \hline
-                    display\_mode & input & 3 & ctl\_unitからの入力信号\\
+                    display\_mode & input & 3 & ctl\_unitからの入力信号・画面の表示状態\\
                     \hline
-                    HCNT & input & 10 & \\
+                    HCNT & input & 10 & syncgenからの入力信号・水平方向のカウンタ値\\
                     \hline
-                    VCNT & input & 10 & \\
+                    VCNT & input & 10 & syncgenからの入力信号・垂直方向のカウンタ値\\
                     \hline
                     field1 & input & 156 & field\_updateからの入力信号・プレイヤー1の盤面情報\\
                     \hline
@@ -863,18 +864,17 @@
                     \hline
                     turn & input & 1 & field\_updateからの入力信号・ターン情報\\
                     \hline
-                    cur\_col & input & 3 & field\_updateからの入力信号・上段のコイン列\\
+                    cur\_col & input & 3 & field\_updateからの入力信号・操作中のコインの列\\
                     \hline
-                    fall\_y & input & 9 & field\_updateからの入力信号・落下量\\
+                    fall\_y & input & 9 & field\_updateからの入力信号・コインの落下量（px）\\
                     \hline
-                    mv\_show & input & 1 & field\_updateからの入力信号・コインの描画\\
+                    mv\_show & input & 1 & field\_updateからの入力信号・操作中のコインの表示の有無\\
                     \hline
-                    
-                    VGA\_R & output & 4 & \\
+                    VGA\_R & output & 4 & VGAへの出力信号・赤色成分\\
                     \hline
-                    VGA\_G & output & 4 & \\
+                    VGA\_G & output & 4 & VGAへの出力信号・緑色成分\\
                     \hline
-                    VGA\_B & output & 4 & \\
+                    VGA\_B & output & 4 & VGAへの出力信号・青色成分\\
 
                 \hline
                 \end{tabular}
@@ -897,15 +897,15 @@
                     \hline
                     RST & input & 1 & リセット信号\\
                     \hline
-                    PCK & output & 1 & \\
+                    PCK & output & 1 & vgaifへの出力信号・25MHzのピクセルクロック\\
                     \hline
-                    VGA\_HS & output & 1 & \\
+                    VGA\_HS & output & 1 & VGAへの出力信号・水平同期信号\\
                     \hline
-                    VGA\_VS & output & 1 & \\
+                    VGA\_VS & output & 1 & VGAへの出力信号・垂直同期信号\\
                     \hline
-                    HCNT & output & 10 & \\
+                    HCNT & output & 10 & vgaifへの出力信号・水平方向のカウンタ値（0〜799）\\
                     \hline
-                    VCNT & output & 10 & \\
+                    VCNT & output & 10 & vgaifへの出力信号・垂直方向のカウンタ値（0〜524）\\
 
                 \hline
                 \end{tabular}
