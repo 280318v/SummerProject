@@ -129,10 +129,7 @@ end
  * TIME_SELECT_MODE は CTL_UNIT の実際のモード値に合わせて変更する。
  */
 localparam [2:0] TIME_SELECT_MODE = 3'd0;
-localparam [9:0] FRAME_L = 10'd8,
-                 FRAME_R = 10'd614,
-                 FRAME_T = 10'd32,
-                 FRAME_B = 10'd448;
+
 localparam [9:0] TITLE_X = 10'd176,
                  TITLE_Y = 10'd53;   // 12文字×(6ドット×4倍)=288px
 localparam [9:0] HEAD_X  = 10'd140,
@@ -143,11 +140,7 @@ localparam [9:0] OPT0_X  = 10'd153,
                  OPT_Y   = 10'd314;  // 文字の縦横2倍
 
 wire video_active = (iHCNT < 10'd640) && (iVCNT < 10'd480);
-wire frame_pixel =
-     (((iHCNT == FRAME_L) || (iHCNT == FRAME_R)) &&
-      (iVCNT >= FRAME_T) && (iVCNT <= FRAME_B)) ||
-     (((iVCNT == FRAME_T) || (iVCNT == FRAME_B)) &&
-      (iHCNT >= FRAME_L) && (iHCNT <= FRAME_R));
+
 
 // 5×7ビットマップの任意の1行を返す。MSBが左端の点。
 function [4:0] font_row;
@@ -188,7 +181,7 @@ function [4:0] font_row;
             "y": bitmap = {5'b00000, 5'b10001, 5'b10001, 5'b10001, 5'b01111, 5'b00001, 5'b01110};
             default: bitmap = {7{5'b00000}};
         endcase
-        case (row_no)//何行目を表示するか
+        case (row_no)
             3'd0: font_row = bitmap[34:30];
             3'd1: font_row = bitmap[29:25];
             3'd2: font_row = bitmap[24:20];
@@ -459,8 +452,6 @@ always @(posedge PCK) begin
         //時間選択画面は文字は赤、枠とその他画素は黒
         if (title_pixel || head_pixel || option_pixel)
             vga_rgb <= COL_RED;
-        else if(frame_pixel)
-            vga_rgb <= COL_BLACK;
         else
             vga_rgb <= COL_BLACK;
     end

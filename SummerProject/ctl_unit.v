@@ -63,7 +63,7 @@ module CTL_UNIT( //ゲーム全体の制御部モジュール
                     if(KEY == 2'b01)//if(KEY[0])
                         display_mode <= 3'b000;
                     else if(KEY == 2'b10)//else if(KEY[1])
-                        display_mode <= 3'b010;
+                        display_mode <= 3'b001;
                 end
                 default: display_mode <= 3'b000;
             endcase
