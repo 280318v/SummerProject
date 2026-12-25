@@ -1,0 +1,972 @@
+\documentclass[lualatex,paper=a4paper]{jlreq}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{amsfonts}
+\usepackage{mathtools}
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage{hyperref}
+\usepackage{diffcoeff}
+\usepackage{comment}
+\usepackage{pdfpages}
+\usepackage{float}
+\usepackage[version=4]{mhchem}
+\usepackage[separate-uncertainty]{siunitx}
+\usepackage[math-style=ISO,warnings-off={mathtools-colon,mathtools-overbracket}]{unicode-math}
+\usepackage{newunicodechar}
+\usepackage{zref-clever}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[T1]{fontenc}
+\usetikzlibrary{trees}
+\usetikzlibrary{arrows.meta,positioning}
+%--------------------
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\mathtoolsset{showonlyrefs,showmanualtags}
+\newunicodechar{、}{，}
+\newunicodechar{。}{．}
+\NewDocumentCommand\、{}{\string、}
+\NewDocumentCommand\。{}{\string。}
+\NewDocumentCommand\degC{}{\ensuremath{^\circ\symup{C}}}
+\NewDocumentCommand\abs{m}{\left|#1\right|}
+\renewcommand{\lstlistingname}{コード}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\setmathfont{NewComputerModernMath}[
+    CharacterVariant = {1}
+]
+\setmathfont{NewComputerModernMath}[
+    range = {scr, bfscr},
+    StylisticSet = 1
+]
+\zcDeclareLanguage[allcaps]{japanese}
+\zcLanguageSetup{japanese}{
+  namesep   = {\nobreak} ,
+  pairsep   = {と} ,
+  listsep   = {、} ,
+  lastsep   = {、および} ,
+  tpairsep  = {および} ,
+  tlistsep  = {、} ,
+  tlastsep  = {、および} ,
+  notesep   = {：} ,
+  rangesep  = {から} ,
+  type = section ,
+    Name-sg = 第 ,
+    Name-pl = 第 ,
+    refbounds = {,,節,} ,
+  type = subsection ,
+    Name-sg = 第 ,
+    Name-pl = 第 ,
+    refbounds = {,,小節,} ,
+  type = subsubsection ,
+    Name-sg = 第 ,
+    Name-pl = 第 ,
+    refbounds = {,,小小節,} ,
+  type = paragraph ,
+    Name-sg = 第 ,
+    Name-pl = 第 ,
+    refbounds = {,,段落,} ,
+  type = appendix ,
+    Name-sg = 付録 ,
+    Name-pl = 付録 ,
+  type = page ,
+    Name-sg = p. ,
+    Name-pl = pp. ,
+    namesep = 〜 ,
+    rangesep = \textendash ,
+    rangetopair = false ,
+  type = figure ,
+    Name-sg = 図 ,
+    Name-pl = 図 ,
+  type = table ,
+    Name-sg = 表 ,
+    Name-pl = 表 ,
+  type = item ,
+    Name-sg = 項目 ,
+    Name-pl = 項目 ,
+  type = footnote ,
+    Name-sg = 脚注 ,
+    Name-pl = 脚注 ,
+  type = endnote ,
+    Name-sg = 後注 ,
+    Name-pl = 後注 ,
+  type = note ,
+    Name-sg = 注記 ,
+    Name-pl = 注記 ,
+  type = equation ,
+    Name-sg = 式 ,
+    Name-pl = 式 ,
+    refbounds = {,(,),} ,
+  type = listing ,
+    Name-sg = コード ,
+    Name-pl = コード ,
+}
+\zcsetup{ lang = japanese, nameinlink = true }
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\lstset{%
+  basicstyle={\ttfamily},
+  identifierstyle={\normalsize},
+  keywordstyle={\small\bfseries\color[rgb]{0.000, 0.000, 1.000}},
+  backgroundcolor={\color[gray]{0.98}},
+  stringstyle={\small\ttfamily\color[rgb]{0.639, 0.082, 0.082}},
+  commentstyle={\small\ttfamily\color[rgb]{0.000, 0.502, 0.000}},
+  frame={tb},
+  breaklines=true,
+  showstringspaces=false,
+  columns=fixed,
+  basewidth=0.5em,
+  numbers=left,
+  xrightmargin=0\zw,
+  xleftmargin=3\zw,
+  numberstyle={\scriptsize},
+  stepnumber=1,
+  numbersep=1\zw,
+  lineskip=-0.5ex
+}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\jlreqsetup{
+    caption_font=\mcfamily,
+    caption_label_font=\mcfamily,
+    caption_label_format={#1:},
+    caption_after_label_space=0.5\zw
+}
+\ModifyHeading{section}{
+    font=\normalsize\bfseries,
+    lines=2,
+    after_lines=0
+}
+\ModifyHeading{subsection}{
+    font=\normalsize\bfseries,
+    lines=2,
+    after_lines=0
+}
+
+
+% \title{でんサポ}
+% \author{システム提案書}
+% \date{\today}
+
+
+%----新しく追加-----
+
+%\pagestyle{empty}
+% 表紙の文字サイズ設定(ここの数値を変えるだけで調整できます)
+\newcommand{\teamnamesize}{\fontsize{16}{22}\selectfont}
+\newcommand{\teamname}{UniCo}
+
+%sectionの文字サイズ（統一）
+% 見出しの文字サイズ設定(ここを変えるだけで調整できます)
+\newcommand{\sectionsize}{\fontsize{16}{24}\selectfont}
+\newcommand{\subsectionsize}{\fontsize{13}{20}\selectfont}
+
+\ModifyHeading{section}{
+    font=\sectionsize\gtfamily\bfseries,
+    lines=2,
+    after_lines=0
+}
+\ModifyHeading{subsection}{
+    font=\subsectionsize\gtfamily\bfseries,
+    lines=2,
+    after_lines=0
+}
+
+%現状の課題に対する提案色分け
+\definecolor{prob}{RGB}{255,228,225}   % 課題
+\definecolor{sol}{RGB}{220,235,250}    % 機能
+\definecolor{eff}{RGB}{225,245,225}    % 効果
+\definecolor{adm}{RGB}{240,240,240}    % 管理者
+
+%URLの色変更
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,     % 目次(と内部リンク全般)を黒に
+    citecolor=orange,
+    urlcolor=blue            % \href や \url の色
+}
+
+%itemize環境の段落ごとの調節
+%\renewcommand{\labelitemi}{}                  % 1段目は記号なし
+\renewcommand{\labelitemii}{}      % 2段目は記号なし
+\renewcommand{\labelitemiii}{〇}    % 3段目は「–」
+
+% 「課題1.1」のようにクリックで該当項目へ飛ぶリンクを作るマクロ
+\newcommand{\issueref}[1]{\hyperref[#1]{課題\ref*{#1}}}
+
+%------------------
+\title{情報学群セミナー \\ 
+        Verilogによるコネクトフォーの作成}
+\author{学籍番号~1280318大峯~小春\\
+        学籍番号~1280389甫木元~雅史\\}
+\date{\today}
+\begin{document}
+\maketitle
+
+\setcounter{page}{1}
+\pagestyle{plain}
+% ここから 1 ページ目として数える
+
+% --- 全体の総合タイトル
+%\maketitle
+
+% --- 目次の自動生成 ---
+{\fontsize{14}{24}\selectfont\gtfamily
+\tableofcontents
+}
+\clearpage
+
+\section{概要}%完了
+    本課題はハードウェア記述言語であるVerilogHDLを用いてFPGAボード上にゲームを実装することにより，回路設計の基礎を習得することを目的とする．本文書はコネクトフォー実装における回路構成について記述する．
+    
+\section{目的}%完了
+    現在，通信技術の向上やデバイスの向上により様々なモノをインターネットに接続するIoT化が進められている．IoTデバイスが活用されている分野として，物流分野や製造業分野，さらには農業分野，医療分野などがあり今後さらなる発展が見込まれる．この発展に伴いIoT機器に用いられる集積回路には，小型化・省電力化・信頼性・高速化などが求められている．このような要件を満たすためにはFPGAを用いる必要がある．そこで私たちが回路設計の研究をする事前準備のために回路とその設計の理解を深めることを目的としてゲーム作成を行った．
+    本課題では，FPGAボード上で動作するコネクトフォーを実装することにより，FPGAにおける論理回路の基本および，開発に関する理解を深めることを目的とする．
+
+\section{開発環境}
+    \subsection{ハードウェア}
+        \begin{itemize}
+            \item 研究室PC\_大峯
+                \begin{itemize}
+                    \item 
+                    \item
+                \end{itemize}
+    
+            \item 研究室PC\_甫木元
+                \begin{itemize}
+                    \item Intel(R) Core(TM) i7-9700 CPU@3.00GHz
+                    \item メモリ：16GB
+                \end{itemize}
+    
+            \item DE10-Lite
+        \end{itemize}
+
+\subsection{ソフトウェア}
+    \begin{itemize}
+        \item Windows11 Pro
+        \item Quartus Prime Lite Edition(version 25.1std.0)
+        \item ModelSim(Intel FPGA Starter Edition 2020.1)
+        \item Visual Studio Code
+    \end{itemize}
+
+
+
+
+\section{仕様}
+    本章では，コネクトフォーの詳細について記述する．
+    \subsection{状態遷移図} %完了
+        以下に，状態遷移図を示す．
+        \begin{figure}[H]
+            \centering
+            \includegraphics[width=0.8\linewidth]{state.png}
+            \caption{状態遷移図}
+            \label{state}
+        \end{figure}
+        次に，ゲーム全体の状態について記述する．
+        \subsubsection{タイトルセレクト画面}
+            ディスプレイに「CONNECT FOUR」と表示させる．SW0,1,2のいずれか押下し，GPIO[2]，GPIO[32]いずれかを押すことで対戦画面状態へ遷移する．
+        \subsubsection{対戦画面}
+            操作対象となるコインを操作し，プレイヤーが交互に盤面にコインを落下させていく．プレイヤーの片方のコインが縦横斜めのいずれかに4枚揃うと勝利となり，player1の勝利だと対戦結果画面(1P)，player2の勝利だと対戦結果画面(2P)へ遷移する．
+            
+        \subsubsection{対戦結果画面(1P)}
+            ディスプレイに「WINNER 1P」と表示させる．KEY0を押下することでタイトルセレクト画面状態へ遷移する．また，KEY1を押下することで対戦画面状態へ遷移する．
+        \subsubsection{対戦結果画面(2P)}
+            ディスプレイに「WINNER 2P」と表示させる．KEY0を押下することでタイトルセレクト画面状態へ遷移する．また，KEY1を押下することで対戦画面状態へ遷移する．
+
+    \subsection{ボタン・スイッチの役割}%完了
+        \begin{itemize}
+            \item 表\ref{rule1}，表\ref{rule2}，表\ref{rule3}に示すDE10-Liteを利用した入力装置により入力を行う．
+            \item SW[9]はすべての状態において，すべてのモジュールのリセットを行う．
+        \end{itemize}
+        \begin{table}[H]
+            \centering
+            \caption{ボタンの役割}
+            \label{rule1}
+            \begin{tabular}{|c|c|c|c|c|}
+                \hline
+                 ボタン名&タイトルセレクト画面の役割 & 対戦画面の役割 & 対戦結果画面(1P)の役割 & 対戦結果画面(2P)の役割  \\
+                 \hline\hline
+                 KEY[0]&-&-&タイトルセレクト画面へ遷移&対戦画面へ遷移\\
+                 KEY[1]&-&-&タイトルセレクト画面へ遷移&対戦画面へ遷移\\
+                 \hline
+            \end{tabular}
+        \end{table}
+    
+        \begin{table}[H]
+            \centering
+            \caption{スイッチの役割}
+            \begin{tabular}{|c|c|}
+                \hline
+                 ボタン名& タイトルセレクト画面での役割 \\
+                 \hline\hline
+                 SW[0]&制限時間を5秒に設定\\
+                 \hline
+                 SW[1]&制限時間を10秒に設定\\
+                 \hline
+                 SW[2]&制限時間を15秒に設定\\
+                 \hline
+            \end{tabular}
+            \label{rule2}
+        \end{table}
+
+    
+        \begin{table}[H]
+            \centering
+            \caption{SW[9]の役割}
+            \label{rule3}
+            \begin{tabular}{|c|c|}
+            \hline
+                 スイッチ名&役割 \\
+                 \hline\hline
+                 SW[9] & リセット\\
+                 \hline
+            \end{tabular}
+        \end{table}
+
+    \subsection{GPIOの入出力} %完了
+        \begin{itemize}
+            \item 図\ref{a}と図\ref{b}に示すGPIOを利用した入力装置により，入力を行う．
+            \item 上部についているボタンから時計回りにdec，right，down，leftとする．
+        \end{itemize}
+
+        \begin{figure}[h]
+        \centering
+        \begin{minipage}[b]{0.49\columnwidth}
+            \centering
+            \includegraphics[width=0.9\columnwidth]{red.png}
+            \caption{player1 GPIO入力装置}
+            \label{a}
+        \end{minipage}
+        \begin{minipage}[b]{0.49\columnwidth}
+            \centering
+            \includegraphics[width=0.9\columnwidth]{black.png}
+            \caption{player2 GPIO入力装置}
+            \label{b}
+        \end{minipage}
+        \end{figure}
+
+        \begin{table}[H]
+            \caption{GPIOとボタンの対応} \label{GPIO1}
+            \begin{center}
+                \begin{tabular}{|c|c|} 
+                \hline
+                    ボタン名 & 対応するボタン \\
+                    \hline\hline
+
+                    p1\_dec & GPIO[2]\\
+                    \hline
+                    p1\_right & GPIO[3]\\
+                    \hline
+                    p1\_down & GPIO[4]\\
+                    \hline
+                    p1\_left & GPIO[5]\\
+                    \hline
+                    p2\_dec & GPIO[32]\\
+                    \hline
+                    p2\_right & GPIO[33]\\
+                    \hline
+                    p2\_down & GPIO[34]\\
+                    \hline
+                    p2\_left & GPIO[35]\\
+     
+                \hline
+                \end{tabular}
+            \end{center}
+        \end{table}
+
+        \begin{table}[H]
+            \caption{ボタンの役割} \label{GPIO1}
+            \begin{center}
+                \begin{tabular}{|c|c|} 
+                \hline
+                    ボタン名 & 役割 \\
+                    \hline\hline
+
+                    p1\_dec & player1の決定ボタン\\
+                    \hline
+                    p1\_right & player1のコインを1マス右移動\\
+                    \hline
+                    p1\_down & player1のコインの落下開始\\
+                    \hline
+                    p1\_left & player1のコインを1マス左移動\\
+                    \hline
+                    p2\_dec &  player2の決定ボタン\\
+                    \hline
+                    p2\_right & player2のコインを1マス右移動\\
+                    \hline
+                    p2\_down & player2のコインの落下開始\\
+                    \hline
+                    p2\_left & player2のコインを1マス右移動\\
+     
+                \hline
+                \end{tabular}
+            \end{center}
+        \end{table}
+
+    \subsection{7セグメントディスプレイの表示}
+    \begin{itemize}
+        \item 7セグメントディスプレイでは，制限時間の表示を行う．
+        \item 制限時間はSWにより選択できる．
+        \item HEX[0]，HEX[1]は小数点以下2桁，HEX[2]，HEX[3]は整数部を表示する．
+    \end{itemize}
+
+        \begin{table}[H]
+            \caption{7セグメントディスプレイの役割}
+            \begin{center}
+                \begin{tabular}{|c|c|c|c|c|} 
+                \hline
+                    ディスプレイ名 & タイトルセレクト画面 & 対戦画面 & 対戦結果画面(1P) & 対戦結果画面(2P)\\
+                    \hline\hline
+
+                    HEX[0] & 0 & 0.01の位 & ゲーム終了時の0.01の位 & 同左\\
+                    \hline
+                    HEX[1] & 0 & 0.1の位 & ゲーム終了時の0.1の位 & 同左\\
+                    \hline
+                    HEX[2] & 5/0/5 & 1の位 & ゲーム終了時の1の位 & 同左\\
+                    \hline
+                    HEX[3] & 0/1/1 & 10の位 & ゲーム終了時の10の位 & 同左\\
+                    \hline
+
+                \hline
+                \end{tabular}
+            \end{center}
+        \end{table}
+
+    \subsection{ゲームの流れ}%完了
+    本節では，ゲームの流れについて記述する．
+        \subsubsection{タイトルセレクト}
+        ゲーム開始時のディスプレイ表示画面を図\ref{select}に示す．
+        「Connect Four」，「Select Thinking Time」，「SW0: 5s SW1: 10s SW2: 15s」と表示される．
+        \\
+        SW0,SW1,SW2のいずれかのスイッチを上げ下げした後で，p1\_dec，p2\_decのいずれかを押下することで，
+        対戦結果画面状態へ遷移する．
+        \begin{figure}[H]
+            \centering
+            \includegraphics[width=0.8\linewidth]{select.png}
+            \caption{タイトルセレクト画面}
+            \label{select}
+        \end{figure}
+
+        \subsubsection{対戦}
+        対戦画面状態のディスプレイ表示を図\ref{battle}に示す．
+        \\
+        p1\_rightまたはp2\_rightを押下すると，1列右にコインが移動する．
+        p1\_leftまたはp2\_leftを押下すると，1列左にコインが移動する．
+        p1\_downまたはp2\_downを押下すると，操作コインがある列に落下する．
+        赤コインが縦，横，斜めのいずれかで4枚揃ったときに対戦結果画面(1P)状態に遷移する．
+        黄コインが縦，横，斜めのいずれかで4枚揃ったときに対戦結果画面(2P)状態に遷移する．
+        盤面すべてにコインが埋まっているが，決着がつかなかった場合，新しいコインは出現せず画面が固定される．
+
+        \begin{figure}[H]
+            \centering
+            \includegraphics[width=0.8\linewidth]{battle.png}
+            \caption{対戦画面}
+            \label{battle}
+        \end{figure}
+
+        \subsubsection{対戦結果}
+        対戦結果画面（1P）状態のディスプレイ表示を図\ref{winner1}，
+        対戦結果画面（2P）状態のディスプレイ表示を図\ref{winner2}に示す．
+        「Winner 1P(2P)」，「Select Thinking Time: KEY0」，「Continue: KEY1」と表示される．
+        \\
+        KEY0を押下することでタイトルセレクト画面状態へ遷移する．
+        KEY1を押下することで対戦画面状態へ遷移する．
+        \begin{figure}[H]
+            \centering
+            \includegraphics[width=0.8\linewidth]{winner1.png}
+            \caption{対戦結果画面(1P)}
+            \label{winner1}
+        \end{figure}
+                \begin{figure}[H]
+            \centering
+            \includegraphics[width=0.8\linewidth]{winner2.png}
+            \caption{対戦結果画面(2P)}
+            \label{winner2}
+        \end{figure}
+
+
+    \subsection{ゲームのルール}
+    本節では，ゲームのルールについて記述する．
+    \begin{itemize}
+        \item 2人の対戦ゲーム．
+        \item 1Pが赤コイン，2Pが青コインを操作し，交互に手を打ち合う．
+        \item 手版になったら，左右ボタンで落とす列を選んで下ボタンでコインを落とす．
+        \item 縦・横・斜めのいずれかで4枚並んだプレイヤーの勝ち．決着がついた時点でゲーム終了．
+        \item 1手ごとに制限時間（シンキングタイム）があり，対戦開始前に5秒・10秒・15秒から選ぶ．制限時間は7セグメントディスプレイにカウントダウンで表示される．
+        \item 制限時間を過ぎると，その場にコインが落下する．列が満杯だった場合一番左の列から順に空いている列へ落下する．
+    \end{itemize}
+
+
+
+\section{回路構成}
+    \subsection{ブロック図} %完了
+        以下に，ブロック図を示す．
+        \begin{figure}[H]
+            \centering
+            \includegraphics[width=1.0\linewidth]{block.png}
+            \caption{ブロック図}
+            \label{block}
+        \end{figure}
+    
+    \subsection{各モジュール説明}
+        \subsubsection{btn\_in}
+            btn\_inモジュールはDE10-LiteとGPIOからのボタン入力に対してチャタリング除去を行うモジュールである．
+            btn\_inモジュールの入出力ポートの詳細を表\ref{btn_in}に記載する．
+
+        %btn\_in
+        \begin{table}[H]
+            \caption{btn\_in} \label{btn_in}
+            \begin{center}
+                \begin{tabular}{|c|c|c|c|} 
+                \hline
+                    ポート名 & 入出力 & ビット幅 & 説明\\
+                    \hline\hline
+
+                    CLK & input & 1 & 50MHzのクロック信号\\
+                    \hline
+                    RST & input & 1 & リセット信号\\
+                    \hline
+                    BIN & input & 13 & btn\_inからのボタン入力信号\\
+                    \hline
+                    BOUT & output & 3 & btn\_inからのボタン出力信号\\
+                    \hline
+                    LEDR & output & 8 & btn\_inからのボタン出力信号\\
+                \hline
+                \end{tabular}
+            \end{center}
+        \end{table}
+
+    
+    \subsubsection{cnt10ms}
+        cnt10msモジュールは，10msごとにイネーブル信号tick\_10msを生成するモジュールである．
+        この信号は，field\_updateモジュールにおけるコインの落下速度に対応する．
+        cnt10msモジュールの入出力ポートの詳細を表\ref{cnt10ms}に記載する．
+        %cnt10ms
+        \begin{table}[H]
+            \caption{cnt10ms} \label{cnt10ms}
+            \begin{center}
+                \begin{tabular}{|c|c|c|c|} 
+                \hline
+                    ポート名 & 入出力 & ビット幅 & 説明\\
+                    \hline\hline
+
+                    CLK & input & 1 & 50MHzのクロック信号\\
+                    \hline
+                    RST & input & 1 & リセット信号\\
+                    \hline
+                    tick\_10ms & output & 1 & field\_updateへの出力信号・タイマーの開始タイミングを知らせる信号\\
+
+                \hline
+                \end{tabular}
+            \end{center}
+        \end{table}
+
+      
+    \subsubsection{gen10hz}
+        gen10hzモジュールはstartstop信号に応じて，制限時間の計測に用いる10Hzのイネーブル信号を生成するモジュールである．
+        gen10hzモジュールの入出力ポートの詳細を表\ref{gen10hz}に記載する．  
+        %gen10hz
+        \begin{table}[H]
+            \caption{gen10hz} \label{gen10hz}
+            \begin{center}
+                \begin{tabular}{|c|c|c|c|} 
+                \hline
+                    ポート名 & 入出力 & ビット幅 & 説明\\
+                    \hline\hline
+
+                    CLK & input & 1 & 50MHzのクロック信号\\
+                    \hline
+                    RST & input & 1 & リセット信号\\
+                    \hline
+                    startstop & input & 1 & タイマーの開始タイミングを知らせる信号\\
+                    \hline
+                    EN1HZ & output & 1 & enable信号\\
+
+                \hline
+                \end{tabular}
+            \end{center}
+        \end{table}
+
+
+    \subsubsection{cnt99}
+        cnt99モジュールは制限時間の小数部分をカウントダウンし，整数部分の減算信号CDと小数部分が00になるタイミングを示すlast\_tickを出力するモジュールである．
+        cnt99モジュールの入出力ポートの詳細を表\ref{cnt99}に記載する．
+        %cnt99
+        \begin{table}[H]
+            \caption{cnt99} \label{cnt99}
+            \begin{center}
+                \begin{tabular}{|c|c|c|c|} 
+                \hline
+                    ポート名 & 入出力 & ビット幅 & 説明\\
+                    \hline\hline
+
+                    CLK & input & 1 & 50MHzのクロック信号\\
+                    \hline
+                    RST & input & 1 & リセット信号\\
+                    \hline
+                    EN & input & 1 & gen10hz.vからのenable信号\\
+                    \hline
+                    timer\_zero & input & 1 & 整数，小数部分がゼロの場合に入力される信号\\
+                    \hline
+                    reload & input & 1 & トップモジュールからの入力信号・制限時間の再設定を行う信号\\
+                    \hline
+                    last\_tick & output & 1 & トップモジュールからの入力信号・小数部分が00になったことを通知する出力信号\\
+                    \hline
+                    QL & output & 4 & seg7devへの出力信号・1の位を示す出力信号\\
+                    \hline
+                    QH & output & 4 & seg7devへの出力信号・10の位を示す出力信号\\
+                    \hline
+                    CD & output & 1 & cnt60への出力信号・整数部分を1減らす信号\\
+
+                \hline
+                \end{tabular}
+            \end{center}
+        \end{table}
+
+    \subsubsection{cnt60}
+        cnt60モジュールは選択された制限時間の整数部分をカウントダウンし，残り時間が00.00になったときにturn\_flagを出力するモジュールである．
+        cnt60モジュールの入出力ポートの詳細を表\ref{cnt60}に記載する．
+        %cnt60
+        \begin{table}[H]
+            \caption{cnt60} \label{cnt60}
+            \begin{center}
+                \begin{tabular}{|c|c|c|c|} 
+                \hline
+                    ポート名 & 入出力 & ビット幅 & 説明\\
+                    \hline\hline
+                     CLK & input & 1 & 50MHzのクロック信号\\
+                    \hline
+                    RST & input & 1 & リセット信号\\
+                    \hline
+                    EN & input & 1 & gen10hz.vからのenable信号\\
+                    \hline
+                    SW & input & 3 & btn\_inからの入力信号\\
+                    \hline
+                    reload & input & 1 & トップモジュールからの入力信号・制限時間の再設定を行う信号\\
+                    \hline
+                    last\_tick & input & 1 & cnt99からの入力信号\\
+                    \hline
+                    QL & output & 4 & seg7devへの出力信号・1の位を示す出力信号\\
+                    \hline
+                    QH & output & 4 & seg7devへの出力信号・10の位を示す出力信号\\
+                    \hline
+                    turn\_flag & output & 1 & field\_updateへの出力信号\\
+
+                \hline
+                \end{tabular}
+            \end{center}
+        \end{table}
+
+
+    \subsubsection{seg7dev}
+        seg7devモジュールはcnt60およびcnt99から入力された4bitの数値を7セグメントLEDの点灯パターンに変換するモジュールである．
+        seg7devモジュールの入出力ポートの詳細を表\ref{seg7dev}に記載する．
+        %seg7dev
+        \begin{table}[H]
+            \caption{seg7dev} \label{seg7dev}
+            \begin{center}
+                \begin{tabular}{|c|c|c|c|} 
+                \hline
+                    ポート名 & 入出力 & ビット幅 & 説明\\
+                    \hline\hline
+                    DIN & input & 4 & cnt60とcnt99からの入力信号・表示する数字を決定する信号\\
+                    \hline
+
+                    nHEX & output & 7 & DE10Liteに数字を表示する信号\\
+
+                \hline
+                \end{tabular}
+            \end{center}
+        \end{table}
+
+    
+    \subsubsection{dir\_dec}
+        dir\_decモジュールは現在の手番と各プレイヤーのボタン入力をもとに，コインの左右移動および落下を指示する信号を生成するモジュールである．
+        dir\_decモジュールの入出力ポートの詳細を表\ref{dir_dec}に記載する．
+        %dir\_dec
+        \begin{table}[H]
+            \caption{dir\_dec} \label{dir_dec}
+            \begin{center}
+                \begin{tabular}{|c|c|c|c|} 
+                \hline
+                    ポート名 & 入出力 & ビット幅 & 説明\\
+                    \hline\hline
+
+                    CLK & input & 1 & 50MHzのクロック信号\\
+                    \hline
+                    RST & input & 1 & リセット信号\\
+                    \hline
+                    turn & input & 1 & field\_updateからの入力信号・現在どちらのターンかを知らせる信号\\
+                    \hline
+                    p1\_left & input & 1 & btn\_inからの入力信号\\
+                    \hline
+                    p1\_right & input & 1 & btn\_inからの入力信号\\
+                    \hline
+                    p1\_drop & input & 1 & btn\_inからの入力信号\\
+                    \hline
+                    p2\_left & input & 1 & btn\_inからの入力信号\\
+                    \hline
+                    p2\_right & input & 1 & btn\_inからの入力信号\\
+                    \hline
+                    p2\_drop & input & 1 & btn\_inからの入力信号\\
+                    \hline
+                    out\_x & output & 2 & field\_updateへの出力信号・左右への移動量\\
+                    \hline
+                    out\_drop & output & 1 & field\_updateへの出力信号・落下を通知する信号\\
+                    
+
+                \hline
+                \end{tabular}
+            \end{center}
+        \end{table}
+
+    
+    \subsubsection{field\_update}
+        field\_updateモジュールはコインの左右移動および落下，盤面情報の更新，勝敗判定結果に応じた手番交代とゲーム終了の管理を行うモジュールである．
+        field\_updateモジュールの入出力ポートの詳細を表\ref{field_update}に記載する．
+        %field_update
+        \begin{table}[H]
+            \caption{field\_update} \label{field_update}
+            \begin{center}
+                \begin{tabular}{|c|c|c|c|} 
+                \hline
+                    ポート名 & 入出力 & ビット幅 & 説明\\
+                    \hline\hline
+
+                    CLK & input & 1 & 50MHzのクロック信号\\
+                    \hline
+                    RST & input & 1 & リセット信号\\
+                    \hline
+                    game\_run & input & 1 & トップモジュールからの入力信号・対戦中であることを通知する信号\\
+                    \hline
+                    winner & input & 2 & winner\_turn\_ctlへの出力信号・勝者を通知する信号\\
+                    \hline
+                    winner\_done & input & 1 & winner\_turn\_ctlへの出力信号・勝敗が決定したことを通知する信号\\
+                    \hline
+                    dir\_x & input & 2 & dir\_decからの入力信号\\
+                    \hline
+                    drop & input & 1& dir\_decからの入力信号\\
+                    \hline
+                    tick\_10ms & input & 1 & cnt10msからの入力信号\\
+                    \hline
+                    turn\_flag & input & 1 & cnt60からの入力信号・制限時間切れを通知するフラグ\\
+                    \hline
+                    
+                    field1 & output & 156 & winner\_turn\_ctl・vgaifへの出力信号・player1の盤面情報\\
+                    \hline
+                    field2 & output & 156 & winner\_turn\_ctl・vgaifへの出力信号・player2の盤面情報\\
+                    \hline
+                    i & output & 8 & winner\_turn\_ctlへの出力信号・コインの落下位置\\
+                    \hline
+                    turn & output & 1 & dir\_decへの出力信号\\
+                    \hline
+                    cur\_col & output & 3 & vgaifへの出力信号・上段で待機しているコイン列\\
+                    \hline
+                    fall\_y & output & 9 & vgaifへの出力信号・落下量\\
+                    \hline
+                    mv\_show & output & 1 & vgaifへの出力信号・横移動，落下中のコインを描画する信号\\
+                    \hline
+                    game\_end & output & 1 & vgaifへの出力信号・勝負がついたことを知らせる信号\\
+                    \hline
+                    draw\_flag & output & 1 & vgaifへの出力信号・引き分けを通知する信号\\
+                    \hline
+                    judge\_req & output & 1 & winner\_turn\_ctlへの出力信号\\
+                    \hline
+                    startstop & output & 1 & gen10hzへの出力信号・タイマーの開始タイミングを知らせる信号\\
+     
+                \hline
+                \end{tabular}
+            \end{center}
+        \end{table}
+
+
+    \subsubsection{winner\_turn\_ctl}
+        winner\_turn\_ctlモジュールは盤面情報とコインの着地位置をもとに，縦，横および斜め方向に同一プレイヤーのコインが4枚連続して並んでいるかを判定するモジュールである．
+        winner\_turn\_ctlモジュールの入出力ポートの詳細を表\ref{winner_turn_ctl}に記載する．
+        %winner_turn_ctl
+        \begin{table}[H]
+            \caption{winner\_turn\_ctl} \label{winner_turn_ctl}
+            \begin{center}
+                \begin{tabular}{|c|c|c|c|} 
+                \hline
+                    ポート名 & 入出力 & ビット幅 & 説明\\
+                    \hline\hline
+
+                    CLK & input & 1 & 50MHzのクロック信号\\
+                    \hline
+                    RST & input & 1 & リセット信号\\
+                    \hline
+                    i & input & 8 & field\_updateからの入力信号・コインの落下位置\\
+                    \hline
+                    field1 & input & 156 & field\_updateからの入力信号・player1の盤面情報\\
+                    \hline
+                    field2 & input & 156 & field\_updateからの入力信号・player2の盤面情報\\
+                    \hline
+                    judge\_req & input & 1 & field\_updateからの入力信号\\
+                    \hline
+                    winner & output & 2 & field\_updateへの出力信号・勝者を通知する信号\\
+                    \hline
+                    winner\_done & output & 1 & field\_updateへの出力信号・勝敗が決定したことを通知する信号\\
+     
+                \hline
+                \end{tabular}
+            \end{center}
+        \end{table}
+
+    \subsubsection{ctl\_unit}
+    ctl\_unitモジュールはボタン入力や勝敗判定結果をもとに，タイトル画面，対戦画面および結果画面を切り替えるためのdisplay\_mode信号を生成するモジュールである．
+    ctl\_unitモジュールの入出力ポートの詳細を表\ref{ctl_unit}に記載する．
+        %ctl_unit
+        \begin{table}[H]
+            \caption{ctl\_unit}\label{ctl_unit}
+            \begin{center}
+                \begin{tabular}{|c|c|c|c|} 
+                \hline
+                    ポート名 & 入出力 & ビット幅 & 説明\\
+                    \hline\hline
+
+                    CLK & input & 1 & 50MHzのクロック信号\\
+                    \hline
+                    RST & input & 1 & リセット信号\\
+                    \hline
+                    KEY & input & 2 & btn\_inからのボタン入力信号\\
+                    \hline
+                    SW & input & 3 & btn\_inからのボタン入力信号\\
+                    \hline
+                    winner\_flag & input & 2 & winner\_turn\_ctlからのボタン入力信号\\
+                    \hline
+                    display\_mode & output & 3 & vgaifとgame\_ctlへの出力信号\\
+                    
+     
+                \hline
+                \end{tabular}
+            \end{center}
+        \end{table}
+
+
+
+
+    
+    \subsubsection{vgaif}
+        vgaifモジュールは画面の表示状態や盤面情報，操作中のコインの位置をもとに，VGA出力用のRGB信号を生成するモジュールである．
+        vgaifモジュールの入出力ポートの詳細を表\ref{vgaif}に記載する．
+        %vgaif
+        \begin{table}[H]
+            \caption{vgaif} \label{vgaif}
+            \begin{center}
+                \begin{tabular}{|c|c|c|c|} 
+                \hline
+                    ポート名 & 入出力 & ビット幅 & 説明\\
+                    \hline\hline
+                    PCK & input & 1 & \\
+                    \hline
+                    RST & input & 1 & リセット信号\\
+                    \hline
+                    display\_mode & input & 3 & ctl\_unitからの入力信号\\
+                    \hline
+                    HCNT & input & 10 & \\
+                    \hline
+                    VCNT & input & 10 & \\
+                    \hline
+                    field1 & input & 156 & field\_updateからの入力信号・プレイヤー1の盤面情報\\
+                    \hline
+                    field2 & input & 156 & field\_updateからの入力信号・プレイヤー2の盤面情報\\
+                    \hline
+                    turn & input & 1 & field\_updateからの入力信号・ターン情報\\
+                    \hline
+                    cur\_col & input & 3 & field\_updateからの入力信号・上段のコイン列\\
+                    \hline
+                    fall\_y & input & 9 & field\_updateからの入力信号・落下量\\
+                    \hline
+                    mv\_show & input & 1 & field\_updateからの入力信号・コインの描画\\
+                    \hline
+                    
+                    VGA\_R & output & 4 & \\
+                    \hline
+                    VGA\_G & output & 4 & \\
+                    \hline
+                    VGA\_B & output & 4 & \\
+
+                \hline
+                \end{tabular}
+            \end{center}
+        \end{table}
+
+    \subsubsection{syncgen}
+        syncgenモジュールは，ピクセルクロックをもとに，VGA 表示に必要な水平同期信号および垂直同期信号を生成するモジュールである．
+        また，画面上の水平位置と垂直位置を示すカウンタ値をvgaifモジュールへ出力する．
+        syncgenモジュールの入出力ポートの詳細を表\ref{syncgen}に記載する．
+        %syncgen
+        \begin{table}[H]
+            \caption{syncgen} \label{syncgen}
+            \begin{center}
+                \begin{tabular}{|c|c|c|c|} 
+                \hline
+                    ポート名 & 入出力 & ビット幅 & 説明\\
+                    \hline\hline
+                    CLK & input & 1 & 50MHzのクロック信号\\
+                    \hline
+                    RST & input & 1 & リセット信号\\
+                    \hline
+                    PCK & output & 1 & \\
+                    \hline
+                    VGA\_HS & output & 1 & \\
+                    \hline
+                    VGA\_VS & output & 1 & \\
+                    \hline
+                    HCNT & output & 10 & \\
+                    \hline
+                    VCNT & output & 10 & \\
+
+                \hline
+                \end{tabular}
+            \end{center}
+        \end{table}
+    
+\section{テスト方法と結果}%完了
+        ModelSimを用いて結合テストを行った．
+        期待した入出力をしているか，正常な状態遷移を行っているかの確認を行った．
+        次にQuartus Primeで実際にVGA表示を行い，正常にプレイできるか，表示内容は適切かの確認を行った．
+\section{工夫点}
+    勝敗判定を単純にするために，盤面情報を格納する配列を156ビットに拡張したことである．
+    今回の勝敗判定は落下完了した位置から縦，横，斜めすべての方向へコインが4枚揃っているかの判定を行う．
+    そのため，$7\times 6 = 42$ビットのみので盤面情報を管理すると配列の範囲外を参照したり，異なる行のコインを連続していると判定したりする可能性があると考えた．
+    そこで今回は盤面の上下左右にそれぞれ3マス分の余白を作り，156ビットに拡張した．
+    余白部分の値をすべて0にすることで，盤面外を参照した場合でもコインが存在しないと判断できるようにし，誤判定が起きないようにした．
+
+
+\section{考察}
+
+\section{感想}
+    \subsection{大峯小春}
+    
+    \subsection{甫木元雅史}
+        今回の夏課題を通して，FPGAの回路設計，VGAについて理解を深めることができたと考える．
+        Verilogでは，今までの学んできた言語にある便利なライブラリーや機能などが使えずどのように実装するか
+        考えるのが難しかった．また，状態遷移図やブロック図など一から設計をすることも初めてであり，苦戦をした．
+        \\
+        プログラムの内容については小松さんと長崎さんのレースゲームを参考にすることで
+        全体像が見えやすくなりどのようなモジュールを作成すべきかを明確にできた．
+        例えば，どのようにコインを動かし，それをVGAにどう表示するかである．
+        \\
+        コントローラーの作成に関して，
+        長崎さんには，コントローラーの設計だけではなく，はんだごての使い方や作成時の注意点等まで教えてもらった．
+        1台のFPGAボードに2台のコントローラを接続し，それぞれに5V電源とGNDを接続したところ，電力不足により正常に動作しなかった．
+        今回は，丹くんと川本くんが使用していたユニバーサル基板を利用することで2台のコントローラーで5V電源とGNDを共有することで動作を可能にできた．
+        このような予想外の不具合に対応するためにも，より早い段階でコントローラーの作成を行うべきだったと反省している．
+        \\
+        また，ペアプログラミングの難しさを感じた．
+        最適なファイルの共有方法を確立するのに時間がかかり，何度も変更点を上書きしたりしてしまった．
+        また，共有事項がうまく伝わっておらず，お互いが作成したプログラムがうまくかみ合わなかった．
+        途中から共有事項を書きだすようにしたが，設計段階で決めたことを横着して書かなかったらそこの認識にずれがしまった．
+        共有すべきことは，本当にすべて書き出さなければいけないと反省した．
+
+\section{謝辞}
+    今回のゲーム制作にあたり，岩田誠教授，学士4年長崎さん，小松さん，学士3年丹くん，川本くんに深く感謝いたします．岩田教授にはゲーム題材決めや状態遷移に関するご指導や入力装置の作成に必要な部品の取り寄せに協力していただきました．
+    長崎さんと小松さんには，ゲームコントローラー作成指導，進捗状況の確認，コードの修正等について指導していただきました．
+    丹くんと川本くんには，ゲームのバク修正を手伝ってもらいました．
+    最後にコンピュータ構成学研究室の皆様には，本課題の遂行にあたり多くの助言を頂きました．心から感謝申し上げます．
+
+
+\end{document}
